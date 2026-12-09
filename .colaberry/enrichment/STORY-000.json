@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1",
+  "projectId": "0e62ad92-f44f-4a83-a277-231bec77420d",
+  "storyId": "STORY-000",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-09T05:22:23Z",
+  "sourceCommitSha": "f02943c9c5e08dc6655570acb4e6ed944318db2b",
+  "factProposals": [
+    {
+      "dimension": "unknowns",
+      "value": "No intake answers are recorded in the plan yet: plan.derived.understanding has no entries, and plan.derived.measures, agents, handoffs and artifacts are empty.",
+      "evidence": ".colaberry/plan.json"
+    },
+    {
+      "dimension": "unknowns",
+      "value": "Release r1 (Proposal) carries no stories in plan.json; the proposal stories P1 to P8 are tracked on the portal, not in the plan.",
+      "evidence": ".colaberry/plan.json"
+    },
+    {
+      "dimension": "approval_points",
+      "value": "Two approval guardrails, REQ-011 (State audits) and REQ-025 (data outside the United States), have no named approver.",
+      "evidence": ".colaberry/plan.json"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "The Command Center is a static page with hash routes (#/tab/detail), reading .colaberry/*.json at runtime.",
+      "rationale": "GitHub Pages serves the repo root, and a static page cannot hold an API key.",
+      "evidence": "assets/app.js"
+    },
+    {
+      "statement": "All colours live in one file with a neutral palette until brand colours are chosen.",
+      "rationale": "Rebranding becomes a one-file change.",
+      "evidence": "assets/theme.css"
+    },
+    {
+      "statement": "The proposed data model names the learning platform generically (LMS) and marks it external; no table is named after a vendor.",
+      "rationale": "The system stores enrolments and grades; the LMS is a system it talks to.",
+      "evidence": "command-center/data-model.json"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "System status (API, Canvas) cannot be checked from a static page, so every indicator stays grey until the running system reports.",
+      "evidence": "assets/tabs.js"
+    },
+    {
+      "statement": "Agents tab shows story owners, not AI agents, because plan.agents is empty.",
+      "evidence": "assets/tabs.js"
+    },
+    {
+      "statement": "The knowledge-base question box is a local text search over the loaded files, not a model.",
+      "evidence": "assets/tabs.js"
+    }
+  ],
+  "demonstrationEvidence": [
+    {
+      "kind": "file",
+      "ref": "index.html"
+    },
+    {
+      "kind": "file",
+      "ref": "assets/app.js"
+    },
+    {
+      "kind": "file",
+      "ref": "assets/tabs.js"
+    },
+    {
+      "kind": "file",
+      "ref": "command-center/data-model.json"
+    }
+  ],
+  "measurementEvents": []
+}
