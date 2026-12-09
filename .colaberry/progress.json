@@ -1,0 +1,763 @@
+{
+  "schema_version": 2,
+  "project": "Tooele Technical College - Student Information System",
+  "totals": {
+    "stories_total": 19,
+    "stories_verified": 0,
+    "stories_submitted": 0,
+    "stories_in_progress": 0,
+    "stories_not_started": 19,
+    "criteria_total": 62,
+    "criteria_passed": 0,
+    "points_awarded": 0
+  },
+  "stories": [
+    {
+      "id": "STORY-000",
+      "release": null,
+      "acceptance_total": 5,
+      "criteria": [
+        {
+          "text": "Given the Command Center, when it is opened, then every tab is reachable and every card drills down one level.",
+          "passed": false
+        },
+        {
+          "text": "Given sample mode, when any tab is shown, then the sample data is visibly labelled as sample.",
+          "passed": false
+        },
+        {
+          "text": "Given the Command Center, when any tab renders, then .colaberry/plan.json and .colaberry/progress.json are both committed in this repo and every tab reads its content from them at runtime rather than from hard-coded values.",
+          "passed": false
+        },
+        {
+          "text": "Given the Command Center, when any tab is shown, then .colaberry/manifest.json is committed in this repo and every tab shows how old that data is and warns when the age exceeds a week.",
+          "passed": false
+        },
+        {
+          "text": "Trust — no tab shows a number, a connection or a result the project has not actually produced.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 5,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the Command Center, when it is opened, then every tab is reachable and every card drills down one level.",
+          "Given sample mode, when any tab is shown, then the sample data is visibly labelled as sample.",
+          "Given the Command Center, when any tab renders, then .colaberry/plan.json and .colaberry/progress.json are both committed in this repo and every tab reads its content from them at runtime rather than from hard-coded values.",
+          "Given the Command Center, when any tab is shown, then .colaberry/manifest.json is committed in this repo and every tab shows how old that data is and warns when the age exceeds a week.",
+          "Trust — no tab shows a number, a connection or a result the project has not actually produced."
+        ]
+      }
+    },
+    {
+      "id": "STORY-001",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the SIS is operational, When a course is updated in Canvas, Then the SIS reflects the update within 5 minutes.",
+          "passed": false
+        },
+        {
+          "text": "Given a student enrolls in a course via SIS, When the enrollment is processed, Then the student's status is updated in Canvas.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All integration actions are logged with timestamps and user IDs.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the SIS is operational, When a course is updated in Canvas, Then the SIS reflects the update within 5 minutes.",
+          "Given a student enrolls in a course via SIS, When the enrollment is processed, Then the student's status is updated in Canvas.",
+          "Trust: All integration actions are logged with timestamps and user IDs."
+        ]
+      }
+    },
+    {
+      "id": "STORY-002",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the system is operational, When unauthorized access is detected, Then an alert is sent to the security team.",
+          "passed": false
+        },
+        {
+          "text": "Given a data breach occurs, When it is logged, Then a report is generated within 24 hours.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All security incidents are logged with timestamps and user IDs.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the system is operational, When unauthorized access is detected, Then an alert is sent to the security team.",
+          "Given a data breach occurs, When it is logged, Then a report is generated within 24 hours.",
+          "Trust: All security incidents are logged with timestamps and user IDs."
+        ]
+      }
+    },
+    {
+      "id": "STORY-003",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the course catalog is available, When a new course is added, Then it appears in the scheduling system.",
+          "passed": false
+        },
+        {
+          "text": "Given a student selects a course, When they confirm enrollment, Then their schedule is updated dynamically.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All scheduling actions are logged with timestamps and user IDs.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the course catalog is available, When a new course is added, Then it appears in the scheduling system.",
+          "Given a student selects a course, When they confirm enrollment, Then their schedule is updated dynamically.",
+          "Trust: All scheduling actions are logged with timestamps and user IDs."
+        ]
+      }
+    },
+    {
+      "id": "STORY-004",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the enrollment period is open, When a student selects a course, Then they can enroll without errors.",
+          "passed": false
+        },
+        {
+          "text": "Given a student is enrolled, When they drop a course, Then their enrollment status is updated immediately.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All enrollment actions are logged with timestamps and user IDs.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the enrollment period is open, When a student selects a course, Then they can enroll without errors.",
+          "Given a student is enrolled, When they drop a course, Then their enrollment status is updated immediately.",
+          "Trust: All enrollment actions are logged with timestamps and user IDs."
+        ]
+      }
+    },
+    {
+      "id": "STORY-005",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the admissions portal is live, When a prospective student submits an application, Then they receive a confirmation email.",
+          "passed": false
+        },
+        {
+          "text": "Given a student uploads documents, When the upload is complete, Then the documents are stored securely.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All application submissions are logged with timestamps and user IDs.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the admissions portal is live, When a prospective student submits an application, Then they receive a confirmation email.",
+          "Given a student uploads documents, When the upload is complete, Then the documents are stored securely.",
+          "Trust: All application submissions are logged with timestamps and user IDs."
+        ]
+      }
+    },
+    {
+      "id": "STORY-006",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a course has variable pricing, When a student enrolls, Then the correct tuition is applied.",
+          "passed": false
+        },
+        {
+          "text": "Given a student selects a payment plan, When they confirm, Then the plan is activated immediately.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All financial transactions are logged with timestamps and user IDs.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a course has variable pricing, When a student enrolls, Then the correct tuition is applied.",
+          "Given a student selects a payment plan, When they confirm, Then the plan is activated immediately.",
+          "Trust: All financial transactions are logged with timestamps and user IDs."
+        ]
+      }
+    },
+    {
+      "id": "STORY-007",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the system is live, When a user accesses it, Then it meets WCAG 2.1 Level AA standards.",
+          "passed": false
+        },
+        {
+          "text": "Given a user navigates the system, When they use assistive technologies, Then the interface is fully functional.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All accessibility features are documented and tested.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the system is live, When a user accesses it, Then it meets WCAG 2.1 Level AA standards.",
+          "Given a user navigates the system, When they use assistive technologies, Then the interface is fully functional.",
+          "Trust: All accessibility features are documented and tested."
+        ]
+      }
+    },
+    {
+      "id": "STORY-008",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a communication is sent, When a student receives it, Then it is delivered via the selected channel (email, SMS, notification).",
+          "passed": false
+        },
+        {
+          "text": "Given a student responds, When the response is logged, Then it is accessible to advisors.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All communications are logged with timestamps and user IDs.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a communication is sent, When a student receives it, Then it is delivered via the selected channel (email, SMS, notification).",
+          "Given a student responds, When the response is logged, Then it is accessible to advisors.",
+          "Trust: All communications are logged with timestamps and user IDs."
+        ]
+      }
+    },
+    {
+      "id": "STORY-009",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the system is live, When a user requests support, Then they receive assistance within the specified time frame.",
+          "passed": false
+        },
+        {
+          "text": "Given training materials are available, When a user accesses them, Then they can learn system features effectively.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All support interactions are logged with timestamps and user IDs.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the system is live, When a user requests support, Then they receive assistance within the specified time frame.",
+          "Given training materials are available, When a user accesses them, Then they can learn system features effectively.",
+          "Trust: All support interactions are logged with timestamps and user IDs."
+        ]
+      }
+    },
+    {
+      "id": "STORY-010",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the reporting tool is available, When a user generates a report, Then it includes accurate and up-to-date data.",
+          "passed": false
+        },
+        {
+          "text": "Given a compliance report is required, When it is generated, Then it meets all regulatory standards.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All report generation actions are logged with timestamps and user IDs.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the reporting tool is available, When a user generates a report, Then it includes accurate and up-to-date data.",
+          "Given a compliance report is required, When it is generated, Then it meets all regulatory standards.",
+          "Trust: All report generation actions are logged with timestamps and user IDs."
+        ]
+      }
+    },
+    {
+      "id": "STORY-011",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the system is operational, when an audit request is made by the State of Utah, then the system provides necessary access for assessments.",
+          "passed": false
+        },
+        {
+          "text": "Given data is being transferred, when it is identified as Non-Public or State Data, then the system ensures it is not transferred outside the United States without authorization.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Given Federal Data is accessed, when it is used, then the system logs the access and ensures confidentiality.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the system is operational, when an audit request is made by the State of Utah, then the system provides necessary access for assessments.",
+          "Given data is being transferred, when it is identified as Non-Public or State Data, then the system ensures it is not transferred outside the United States without authorization.",
+          "Trust: Given Federal Data is accessed, when it is used, then the system logs the access and ensures confidentiality."
+        ]
+      }
+    },
+    {
+      "id": "STORY-012",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a vehicle is added to the system, when it is registered, then the system verifies its insurance coverage under CAL policy.",
+          "passed": false
+        },
+        {
+          "text": "Given a vehicle's insurance is about to expire, when the expiration date is near, then the system alerts the fleet manager.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Given a vehicle is used, when it is checked out, then the system logs the insurance verification.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a vehicle is added to the system, when it is registered, then the system verifies its insurance coverage under CAL policy.",
+          "Given a vehicle's insurance is about to expire, when the expiration date is near, then the system alerts the fleet manager.",
+          "Trust: Given a vehicle is used, when it is checked out, then the system logs the insurance verification."
+        ]
+      }
+    },
+    {
+      "id": "STORY-013",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a grade is entered, when it is submitted, then the system synchronizes it with the LMS.",
+          "passed": false
+        },
+        {
+          "text": "Given a student's performance drops below a threshold, when grades are synchronized, then the system sends an alert to the instructor.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Given grades are synchronized, when an error occurs, then the system logs the synchronization attempt and error.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a grade is entered, when it is submitted, then the system synchronizes it with the LMS.",
+          "Given a student's performance drops below a threshold, when grades are synchronized, then the system sends an alert to the instructor.",
+          "Trust: Given grades are synchronized, when an error occurs, then the system logs the synchronization attempt and error."
+        ]
+      }
+    },
+    {
+      "id": "STORY-014",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a user attempts to log in, when SSO is configured, then the system authenticates using SAML2.0.",
+          "passed": false
+        },
+        {
+          "text": "Given a user logs in, when MFA is required, then the system prompts for additional authentication.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Given a login attempt, when authentication fails, then the system logs the attempt and failure reason.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a user attempts to log in, when SSO is configured, then the system authenticates using SAML2.0.",
+          "Given a user logs in, when MFA is required, then the system prompts for additional authentication.",
+          "Trust: Given a login attempt, when authentication fails, then the system logs the attempt and failure reason."
+        ]
+      }
+    },
+    {
+      "id": "STORY-015",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the system is being implemented, when configuration is required, then the system provides necessary tools and support.",
+          "passed": false
+        },
+        {
+          "text": "Given data migration is needed, when the process starts, then the system ensures data integrity and completeness.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Given deployment is initiated, when an error occurs, then the system logs the deployment attempt and error.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the system is being implemented, when configuration is required, then the system provides necessary tools and support.",
+          "Given data migration is needed, when the process starts, then the system ensures data integrity and completeness.",
+          "Trust: Given deployment is initiated, when an error occurs, then the system logs the deployment attempt and error."
+        ]
+      }
+    },
+    {
+      "id": "STORY-016",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given trial testing is conducted, when outcomes are evaluated, then the system demonstrates expected performance metrics.",
+          "passed": false
+        },
+        {
+          "text": "Given an outcome is not met, when testing concludes, then the system provides a detailed report of discrepancies.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Given trial testing is completed, when results are logged, then the system ensures accuracy and completeness of the log.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given trial testing is conducted, when outcomes are evaluated, then the system demonstrates expected performance metrics.",
+          "Given an outcome is not met, when testing concludes, then the system provides a detailed report of discrepancies.",
+          "Trust: Given trial testing is completed, when results are logged, then the system ensures accuracy and completeness of the log."
+        ]
+      }
+    },
+    {
+      "id": "STORY-017",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a project is initiated, when the outline is created, then the system includes all key milestones.",
+          "passed": false
+        },
+        {
+          "text": "Given a milestone is reached, when progress is updated, then the system reflects the current status.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Given the project outline is updated, when changes occur, then the system logs the update history.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given a project is initiated, when the outline is created, then the system includes all key milestones.",
+          "Given a milestone is reached, when progress is updated, then the system reflects the current status.",
+          "Trust: Given the project outline is updated, when changes occur, then the system logs the update history."
+        ]
+      }
+    },
+    {
+      "id": "STORY-900",
+      "release": null,
+      "acceptance_total": 6,
+      "criteria": [
+        {
+          "text": "Given the demo, when demo/index.html is opened, then every screen in its navigation is reachable and every record opens one level down.",
+          "passed": false
+        },
+        {
+          "text": "Given any demo screen, when it is shown, then a permanent banner says the data is sample data and names the plan version the demo was built from.",
+          "passed": false
+        },
+        {
+          "text": "Given the demo, when any screen renders, then demo/demo-spec.json is committed in this repo and every screen, row and count comes from that file rather than from values typed into the page.",
+          "passed": false
+        },
+        {
+          "text": "Given .colaberry/plan.json, when the demo is built, then every story with a workspace has a screen or a stated reason for having none, and every agent and every guardrail in the plan appears in the demo.",
+          "passed": false
+        },
+        {
+          "text": "Given the Command Center, when it is opened, then it links to the demo and shows none of the demo's sample values as its own.",
+          "passed": false
+        },
+        {
+          "text": "Trust — no sample row breaks a guardrail in the plan, and no restricted field holds a value.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 6,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": [
+          "Given the demo, when demo/index.html is opened, then every screen in its navigation is reachable and every record opens one level down.",
+          "Given any demo screen, when it is shown, then a permanent banner says the data is sample data and names the plan version the demo was built from.",
+          "Given the demo, when any screen renders, then demo/demo-spec.json is committed in this repo and every screen, row and count comes from that file rather than from values typed into the page.",
+          "Given .colaberry/plan.json, when the demo is built, then every story with a workspace has a screen or a stated reason for having none, and every agent and every guardrail in the plan appears in the demo.",
+          "Given the Command Center, when it is opened, then it links to the demo and shows none of the demo's sample values as its own.",
+          "Trust — no sample row breaks a guardrail in the plan, and no restricted field holds a value."
+        ]
+      }
+    }
+  ]
+}

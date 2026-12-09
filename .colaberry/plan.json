@@ -1,0 +1,1104 @@
+{
+  "schema_version": 2,
+  "project_name": "Tooele Technical College - Student Information System",
+  "descriptor": "A comprehensive Student Information System (SIS) for Tooele Technical College, focusing on integration, data security, compliance, and user-friendly interfaces.",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "kind": "FUNC",
+      "cluster": "Integration Module",
+      "priority": "must",
+      "statement": "The system must integrate with the Canvas LMS using the functional Canvas API.",
+      "from_dimensions": [
+        "systems",
+        "integrations"
+      ],
+      "fulfilled_by": [
+        "STORY-001"
+      ]
+    },
+    {
+      "id": "REQ-005",
+      "kind": "SAFE",
+      "cluster": "Data Security and Compliance Framework",
+      "priority": "must",
+      "statement": "The system must report unauthorized access, acquisition, disclosure, loss of access, or destruction of data in compliance with the GDPA.",
+      "from_dimensions": [
+        "security_context",
+        "constraints"
+      ],
+      "fulfilled_by": [
+        "STORY-002"
+      ]
+    },
+    {
+      "id": "REQ-011",
+      "kind": "SAFE",
+      "cluster": "Assessment and Audit Capabilities",
+      "priority": "must",
+      "statement": "The system must allow the State of Utah or designated third parties to perform assessments, audits, and reviews.",
+      "from_dimensions": [
+        "approval_points",
+        "constraints"
+      ],
+      "fulfilled_by": [
+        "STORY-011"
+      ]
+    },
+    {
+      "id": "REQ-025",
+      "kind": "SAFE",
+      "cluster": "Confidentiality and Data Handling Protocols",
+      "priority": "must",
+      "statement": "The system must prohibit transferring, storing, or accessing Non-Public and/or State Data outside the United States without explicit authorization.",
+      "from_dimensions": [
+        "security_context",
+        "constraints"
+      ],
+      "fulfilled_by": [
+        "STORY-011"
+      ]
+    },
+    {
+      "id": "REQ-027",
+      "kind": "SAFE",
+      "cluster": "Confidentiality and Data Handling Protocols",
+      "priority": "must",
+      "statement": "The system must treat Federal Data as confidential and not divulge it except as necessary for contract performance.",
+      "from_dimensions": [
+        "security_context",
+        "constraints"
+      ],
+      "fulfilled_by": [
+        "STORY-011"
+      ]
+    },
+    {
+      "id": "REQ-046",
+      "kind": "FUNC",
+      "cluster": "Insurance and Liability Management",
+      "priority": "must",
+      "statement": "The system must manage insurance requirements ensuring all vehicles used are covered under the CAL insurance policy.",
+      "from_dimensions": [
+        "constraints"
+      ],
+      "fulfilled_by": [
+        "STORY-012"
+      ]
+    },
+    {
+      "id": "REQ-065",
+      "kind": "FUNC",
+      "cluster": "Online Admissions Portal",
+      "priority": "must",
+      "statement": "The system must include an online admissions portal for submitting applications with dynamic program requirements.",
+      "from_dimensions": [
+        "desired_outcome",
+        "systems"
+      ],
+      "fulfilled_by": [
+        "STORY-005"
+      ]
+    },
+    {
+      "id": "REQ-068",
+      "kind": "FUNC",
+      "cluster": "Course and Enrollment Management",
+      "priority": "must",
+      "statement": "The system must support dynamic course scheduling and student enrollment in a non-term environment.",
+      "from_dimensions": [
+        "desired_outcome",
+        "systems"
+      ],
+      "fulfilled_by": [
+        "STORY-003",
+        "STORY-004"
+      ]
+    },
+    {
+      "id": "REQ-082",
+      "kind": "FUNC",
+      "cluster": "Technical Support and Training",
+      "priority": "must",
+      "statement": "The system must provide technical support and training resources for users.",
+      "from_dimensions": [
+        "desired_outcome",
+        "systems"
+      ],
+      "fulfilled_by": [
+        "STORY-009"
+      ]
+    },
+    {
+      "id": "REQ-112",
+      "kind": "SAFE",
+      "cluster": "Indemnification and Legal Compliance",
+      "priority": "must",
+      "statement": "The system must incorporate legal compliance features to ensure indemnification of Tooele Technical College.",
+      "from_dimensions": [
+        "constraints"
+      ],
+      "fulfilled_by": [
+        "STORY-011"
+      ]
+    },
+    {
+      "id": "REQ-144",
+      "kind": "CONSTRAINT",
+      "cluster": "Integration Module",
+      "priority": "must",
+      "statement": "The system must have a functional API for Canvas.",
+      "from_dimensions": [
+        "systems",
+        "integrations"
+      ],
+      "fulfilled_by": [
+        "STORY-001"
+      ]
+    },
+    {
+      "id": "REQ-146",
+      "kind": "SAFE",
+      "cluster": "User Interface and Experience",
+      "priority": "must",
+      "statement": "The system must meet Title II accessibility standards, WCAG 2.1 Level AA, and provide a SOC 2 Type II report annually.",
+      "from_dimensions": [
+        "constraints"
+      ],
+      "fulfilled_by": [
+        "STORY-007"
+      ]
+    },
+    {
+      "id": "REQ-149",
+      "kind": "FUNC",
+      "cluster": "Course and Enrollment Management",
+      "priority": "must",
+      "statement": "The system must enable flexible pacing and dynamic calculation of student completion timelines.",
+      "from_dimensions": [
+        "desired_outcome",
+        "systems"
+      ],
+      "fulfilled_by": [
+        "STORY-003"
+      ]
+    },
+    {
+      "id": "REQ-153",
+      "kind": "FUNC",
+      "cluster": "Financials",
+      "priority": "must",
+      "statement": "The system must allow for charging different tuition and fees based on course start date and provide configurable payment plans.",
+      "from_dimensions": [
+        "desired_outcome",
+        "systems"
+      ],
+      "fulfilled_by": [
+        "STORY-006"
+      ]
+    },
+    {
+      "id": "REQ-154",
+      "kind": "FUNC",
+      "cluster": "Course and Enrollment Management",
+      "priority": "must",
+      "statement": "The system must support grade entry and synchronization with LMS, and provide alerts for academic performance issues.",
+      "from_dimensions": [
+        "desired_outcome",
+        "systems"
+      ],
+      "fulfilled_by": [
+        "STORY-013"
+      ]
+    },
+    {
+      "id": "REQ-155",
+      "kind": "FUNC",
+      "cluster": "Online Admissions Portal",
+      "priority": "must",
+      "statement": "The system must provide an online admissions application portal supporting custom forms and document uploads with dynamic requirements.",
+      "from_dimensions": [
+        "desired_outcome",
+        "systems"
+      ],
+      "fulfilled_by": [
+        "STORY-005"
+      ]
+    },
+    {
+      "id": "REQ-156",
+      "kind": "FUNC",
+      "cluster": "Communications and Case Management",
+      "priority": "must",
+      "statement": "The system must support multi-channel communication, including email, SMS, and system notifications.",
+      "from_dimensions": [
+        "desired_outcome",
+        "systems"
+      ],
+      "fulfilled_by": [
+        "STORY-008"
+      ]
+    },
+    {
+      "id": "REQ-157",
+      "kind": "FUNC",
+      "cluster": "Reporting and Analytics",
+      "priority": "must",
+      "statement": "The system must provide standard and ad hoc reporting capabilities, including compliance reporting.",
+      "from_dimensions": [
+        "desired_outcome",
+        "systems"
+      ],
+      "fulfilled_by": [
+        "STORY-010"
+      ]
+    },
+    {
+      "id": "REQ-159",
+      "kind": "SAFE",
+      "cluster": "Integration and Technology",
+      "priority": "must",
+      "statement": "The system must support SSO and MFA security technologies based on SAML2.0.",
+      "from_dimensions": [
+        "security_context",
+        "constraints"
+      ],
+      "fulfilled_by": [
+        "STORY-014"
+      ]
+    },
+    {
+      "id": "REQ-161",
+      "kind": "FUNC",
+      "cluster": "Implementation, Configuration, and Support",
+      "priority": "must",
+      "statement": "The system must provide implementation services, including configuration, migration, and deployment support.",
+      "from_dimensions": [
+        "desired_outcome",
+        "systems"
+      ],
+      "fulfilled_by": [
+        "STORY-015"
+      ]
+    },
+    {
+      "id": "REQ-164",
+      "kind": "FUNC",
+      "cluster": "Course and Enrollment Management",
+      "priority": "must",
+      "statement": "The system must support the College's open-entry, one-course-at-a-time instructional model.",
+      "from_dimensions": [
+        "desired_outcome",
+        "systems"
+      ],
+      "fulfilled_by": [
+        "STORY-004"
+      ]
+    },
+    {
+      "id": "REQ-165",
+      "kind": "SAFE",
+      "cluster": "Implementation, Configuration, and Support",
+      "priority": "must",
+      "statement": "The system must demonstrate the College's expected outcomes during trial testing.",
+      "from_dimensions": [
+        "constraints"
+      ],
+      "fulfilled_by": [
+        "STORY-016"
+      ]
+    },
+    {
+      "id": "REQ-166",
+      "kind": "FUNC",
+      "cluster": "Implementation, Configuration, and Support",
+      "priority": "must",
+      "statement": "The system must provide a project outline from kick-off to go live, including key milestones.",
+      "from_dimensions": [
+        "desired_outcome",
+        "systems"
+      ],
+      "fulfilled_by": [
+        "STORY-017"
+      ]
+    },
+    {
+      "id": "REQ-170",
+      "kind": "FUNC",
+      "cluster": "Technical Support and Training",
+      "priority": "must",
+      "statement": "The system must provide training scheduled no later than 30 days from full installation.",
+      "from_dimensions": [
+        "desired_outcome",
+        "systems"
+      ],
+      "fulfilled_by": [
+        "STORY-009"
+      ]
+    },
+    {
+      "id": "REQ-175",
+      "kind": "FUNC",
+      "cluster": "Technical Support and Training",
+      "priority": "must",
+      "statement": "The system must provide technical support during normal business hours, excluding national holidays.",
+      "from_dimensions": [
+        "desired_outcome",
+        "systems"
+      ],
+      "fulfilled_by": [
+        "STORY-009"
+      ]
+    }
+  ],
+  "releases": [
+    {
+      "key": "r0",
+      "demo": "A running Command Center and a connected demo of the system.",
+      "goal": "The walking skeleton. A running Command Center, a connected demo, and the trust spine, proven end to end.",
+      "name": "Foundation",
+      "week_end": 1,
+      "week_start": 1,
+      "story_ids": [
+        "STORY-001",
+        "STORY-002",
+        "STORY-011"
+      ],
+      "starts_on": "2026-12-03",
+      "ends_on": "2026-12-05",
+      "is_demo_target": false,
+      "is_roadmap": false
+    },
+    {
+      "key": "r1",
+      "demo": "A complete, human-reviewed proposal package ready to submit.",
+      "goal": "Produce the submission-ready proposal for this solicitation.",
+      "name": "Proposal",
+      "week_end": 5,
+      "week_start": 5,
+      "story_ids": [],
+      "starts_on": null,
+      "ends_on": null,
+      "is_demo_target": false,
+      "is_roadmap": false
+    },
+    {
+      "key": "r2",
+      "demo": "The delivered system meeting every requirement.",
+      "goal": "The full system build, delivered after the proposal is submitted.",
+      "name": "Full build-out",
+      "week_end": 2,
+      "week_start": 1,
+      "story_ids": [
+        "STORY-003",
+        "STORY-004",
+        "STORY-005",
+        "STORY-006",
+        "STORY-007",
+        "STORY-008",
+        "STORY-009",
+        "STORY-010",
+        "STORY-012",
+        "STORY-013",
+        "STORY-014",
+        "STORY-015",
+        "STORY-016",
+        "STORY-017"
+      ],
+      "starts_on": "2026-12-06",
+      "ends_on": "2026-12-17",
+      "is_demo_target": true,
+      "is_roadmap": false
+    }
+  ],
+  "stories": [
+    {
+      "id": "STORY-001",
+      "title": "Integrate SIS with Canvas LMS",
+      "release": "r0",
+      "fulfills": [
+        "REQ-001",
+        "REQ-144"
+      ],
+      "narrative": "As an administrator, I want the SIS to integrate with Canvas LMS, so that course materials and student progress are synchronized.",
+      "workspace": {
+        "ref": "Integration Dashboard",
+        "kind": "workspace",
+        "action": null
+      },
+      "acceptance": [
+        "Given the SIS is operational, When a course is updated in Canvas, Then the SIS reflects the update within 5 minutes.",
+        "Given a student enrolls in a course via SIS, When the enrollment is processed, Then the student's status is updated in Canvas.",
+        "Trust: All integration actions are logged with timestamps and user IDs."
+      ],
+      "blocked_by": [],
+      "owner_agent": "Integration Team",
+      "failure_paths": [
+        "API authentication fails",
+        "Data mismatch between systems",
+        "Network connectivity issues",
+        "Canvas API changes",
+        "Unauthorized data access"
+      ],
+      "task_guidance": "Use the Canvas API to establish a secure connection for data exchange. Ensure all API calls are logged.",
+      "due_on": "2026-12-03",
+      "due_baseline_on": "2026-12-03"
+    },
+    {
+      "id": "STORY-002",
+      "title": "Implement GDPA Compliance Framework",
+      "release": "r0",
+      "fulfills": [
+        "REQ-005"
+      ],
+      "narrative": "As a security officer, I want the system to comply with GDPA, so that data breaches are reported promptly.",
+      "workspace": {
+        "ref": "Security Logs",
+        "kind": "headless",
+        "action": null
+      },
+      "acceptance": [
+        "Given the system is operational, When unauthorized access is detected, Then an alert is sent to the security team.",
+        "Given a data breach occurs, When it is logged, Then a report is generated within 24 hours.",
+        "Trust: All security incidents are logged with timestamps and user IDs."
+      ],
+      "blocked_by": [],
+      "owner_agent": "Security Team",
+      "failure_paths": [
+        "Alert system fails",
+        "Delayed breach reporting",
+        "Incomplete log entries",
+        "Unauthorized access undetected",
+        "GDPA compliance audit failure"
+      ],
+      "task_guidance": "Implement logging and alerting mechanisms for unauthorized access. Ensure compliance with GDPA reporting standards.",
+      "due_on": "2026-12-04",
+      "due_baseline_on": "2026-12-04"
+    },
+    {
+      "id": "STORY-003",
+      "title": "Develop Dynamic Course Scheduling",
+      "release": "r2",
+      "fulfills": [
+        "REQ-068",
+        "REQ-149"
+      ],
+      "narrative": "As a registrar, I want to manage course schedules dynamically, so that students can enroll based on their individual needs.",
+      "workspace": {
+        "ref": "Course Scheduling Interface",
+        "kind": "workspace",
+        "action": null
+      },
+      "acceptance": [
+        "Given the course catalog is available, When a new course is added, Then it appears in the scheduling system.",
+        "Given a student selects a course, When they confirm enrollment, Then their schedule is updated dynamically.",
+        "Trust: All scheduling actions are logged with timestamps and user IDs."
+      ],
+      "blocked_by": [
+        "STORY-002"
+      ],
+      "owner_agent": "Course Management Team",
+      "failure_paths": [
+        "Course not appearing in schedule",
+        "Enrollment fails to update schedule",
+        "Data synchronization issues",
+        "Unauthorized schedule changes",
+        "System performance issues"
+      ],
+      "task_guidance": "Create a scheduling interface that allows for dynamic course management. Ensure all changes are logged.",
+      "due_on": "2026-12-06",
+      "due_baseline_on": "2026-12-06"
+    },
+    {
+      "id": "STORY-004",
+      "title": "Implement Student Enrollment Features",
+      "release": "r2",
+      "fulfills": [
+        "REQ-068",
+        "REQ-164"
+      ],
+      "narrative": "As a student, I want to enroll in courses easily, so that I can manage my academic progression.",
+      "workspace": {
+        "ref": "Enrollment Portal",
+        "kind": "workspace",
+        "action": null
+      },
+      "acceptance": [
+        "Given the enrollment period is open, When a student selects a course, Then they can enroll without errors.",
+        "Given a student is enrolled, When they drop a course, Then their enrollment status is updated immediately.",
+        "Trust: All enrollment actions are logged with timestamps and user IDs."
+      ],
+      "blocked_by": [
+        "STORY-003"
+      ],
+      "owner_agent": "Enrollment Team",
+      "failure_paths": [
+        "Enrollment errors",
+        "Course drop fails",
+        "Schedule conflicts",
+        "Unauthorized enrollment changes",
+        "System downtime"
+      ],
+      "task_guidance": "Develop enrollment workflows that support open-entry, one-course-at-a-time models. Ensure all actions are logged.",
+      "due_on": "2026-12-07",
+      "due_baseline_on": "2026-12-07"
+    },
+    {
+      "id": "STORY-005",
+      "title": "Build Online Admissions Portal",
+      "release": "r2",
+      "fulfills": [
+        "REQ-065",
+        "REQ-155"
+      ],
+      "narrative": "As a prospective student, I want to apply online, so that I can submit my application and documents easily.",
+      "workspace": {
+        "ref": "Admissions Portal",
+        "kind": "workspace",
+        "action": null
+      },
+      "acceptance": [
+        "Given the admissions portal is live, When a prospective student submits an application, Then they receive a confirmation email.",
+        "Given a student uploads documents, When the upload is complete, Then the documents are stored securely.",
+        "Trust: All application submissions are logged with timestamps and user IDs."
+      ],
+      "blocked_by": [
+        "STORY-004"
+      ],
+      "owner_agent": "Admissions Team",
+      "failure_paths": [
+        "Application submission errors",
+        "Document upload failures",
+        "Data loss during submission",
+        "Unauthorized access to applications",
+        "System performance issues"
+      ],
+      "task_guidance": "Create an admissions portal with dynamic form capabilities. Ensure secure document storage and logging.",
+      "due_on": "2026-12-08",
+      "due_baseline_on": "2026-12-08"
+    },
+    {
+      "id": "STORY-006",
+      "title": "Implement Financial Management Features",
+      "release": "r2",
+      "fulfills": [
+        "REQ-153"
+      ],
+      "narrative": "As a financial officer, I want to manage tuition and fees, so that I can offer flexible payment options to students.",
+      "workspace": {
+        "ref": "Financial Management Interface",
+        "kind": "workspace",
+        "action": null
+      },
+      "acceptance": [
+        "Given a course has variable pricing, When a student enrolls, Then the correct tuition is applied.",
+        "Given a student selects a payment plan, When they confirm, Then the plan is activated immediately.",
+        "Trust: All financial transactions are logged with timestamps and user IDs."
+      ],
+      "blocked_by": [
+        "STORY-005"
+      ],
+      "owner_agent": "Financial Team",
+      "failure_paths": [
+        "Incorrect tuition calculation",
+        "Payment plan activation fails",
+        "Transaction logging errors",
+        "Unauthorized financial changes",
+        "System downtime"
+      ],
+      "task_guidance": "Develop financial management features that support variable pricing and payment plans. Ensure all transactions are logged.",
+      "due_on": "2026-12-08",
+      "due_baseline_on": "2026-12-08"
+    },
+    {
+      "id": "STORY-007",
+      "title": "Enhance User Interface for Accessibility",
+      "release": "r2",
+      "fulfills": [
+        "REQ-146"
+      ],
+      "narrative": "As a user, I want an accessible interface, so that I can navigate the system easily regardless of my abilities.",
+      "workspace": {
+        "ref": "User Interface",
+        "kind": "workspace",
+        "action": null
+      },
+      "acceptance": [
+        "Given the system is live, When a user accesses it, Then it meets WCAG 2.1 Level AA standards.",
+        "Given a user navigates the system, When they use assistive technologies, Then the interface is fully functional.",
+        "Trust: All accessibility features are documented and tested."
+      ],
+      "blocked_by": [
+        "STORY-006"
+      ],
+      "owner_agent": "UI/UX Team",
+      "failure_paths": [
+        "Accessibility feature failures",
+        "Non-compliance with WCAG standards",
+        "Usability issues with assistive technologies",
+        "Interface performance issues",
+        "User feedback not addressed"
+      ],
+      "task_guidance": "Ensure the user interface meets WCAG 2.1 Level AA standards. Conduct usability testing with assistive technologies.",
+      "due_on": "2026-12-09",
+      "due_baseline_on": "2026-12-09"
+    },
+    {
+      "id": "STORY-008",
+      "title": "Implement Multi-Channel Communication Features",
+      "release": "r2",
+      "fulfills": [
+        "REQ-156"
+      ],
+      "narrative": "As an advisor, I want to communicate with students via multiple channels, so that I can provide timely support.",
+      "workspace": {
+        "ref": "Communications Dashboard",
+        "kind": "workspace",
+        "action": null
+      },
+      "acceptance": [
+        "Given a communication is sent, When a student receives it, Then it is delivered via the selected channel (email, SMS, notification).",
+        "Given a student responds, When the response is logged, Then it is accessible to advisors.",
+        "Trust: All communications are logged with timestamps and user IDs."
+      ],
+      "blocked_by": [
+        "STORY-007"
+      ],
+      "owner_agent": "Communications Team",
+      "failure_paths": [
+        "Message delivery failures",
+        "Incorrect channel selection",
+        "Communication logging errors",
+        "Unauthorized access to communications",
+        "System downtime"
+      ],
+      "task_guidance": "Develop communication features supporting email, SMS, and notifications. Ensure all communications are logged.",
+      "due_on": "2026-12-10",
+      "due_baseline_on": "2026-12-10"
+    },
+    {
+      "id": "STORY-009",
+      "title": "Provide Technical Support and Training Resources",
+      "release": "r2",
+      "fulfills": [
+        "REQ-082",
+        "REQ-170",
+        "REQ-175"
+      ],
+      "narrative": "As a user, I want access to support and training, so that I can use the system effectively.",
+      "workspace": {
+        "ref": "Support Portal",
+        "kind": "workspace",
+        "action": null
+      },
+      "acceptance": [
+        "Given the system is live, When a user requests support, Then they receive assistance within the specified time frame.",
+        "Given training materials are available, When a user accesses them, Then they can learn system features effectively.",
+        "Trust: All support interactions are logged with timestamps and user IDs."
+      ],
+      "blocked_by": [
+        "STORY-008"
+      ],
+      "owner_agent": "Support Team",
+      "failure_paths": [
+        "Delayed support response",
+        "Training material access issues",
+        "Support logging errors",
+        "Unauthorized access to support data",
+        "System downtime"
+      ],
+      "task_guidance": "Develop support and training resources, including help desk and training materials. Ensure all interactions are logged.",
+      "due_on": "2026-12-11",
+      "due_baseline_on": "2026-12-11"
+    },
+    {
+      "id": "STORY-010",
+      "title": "Develop Reporting and Analytics Features",
+      "release": "r2",
+      "fulfills": [
+        "REQ-157"
+      ],
+      "narrative": "As an analyst, I want to generate reports, so that I can analyze data and ensure compliance.",
+      "workspace": {
+        "ref": "Reporting Dashboard",
+        "kind": "workspace",
+        "action": null
+      },
+      "acceptance": [
+        "Given the reporting tool is available, When a user generates a report, Then it includes accurate and up-to-date data.",
+        "Given a compliance report is required, When it is generated, Then it meets all regulatory standards.",
+        "Trust: All report generation actions are logged with timestamps and user IDs."
+      ],
+      "blocked_by": [
+        "STORY-009"
+      ],
+      "owner_agent": "Analytics Team",
+      "failure_paths": [
+        "Report generation errors",
+        "Data inaccuracies in reports",
+        "Compliance report failures",
+        "Unauthorized access to reports",
+        "System performance issues"
+      ],
+      "task_guidance": "Develop reporting tools that support standard and ad hoc reporting. Ensure all report generation actions are logged.",
+      "due_on": "2026-12-12",
+      "due_baseline_on": "2026-12-12"
+    },
+    {
+      "id": "STORY-011",
+      "title": "Establish Trust Spine and Compliance Audit",
+      "release": "r0",
+      "fulfills": [
+        "REQ-011",
+        "REQ-025",
+        "REQ-027",
+        "REQ-112"
+      ],
+      "narrative": "As a compliance officer, I want to ensure the system's compliance with legal and data protection requirements, so that audits and assessments can be performed reliably.",
+      "workspace": {
+        "ref": "Compliance Audit",
+        "kind": "headless",
+        "action": null
+      },
+      "acceptance": [
+        "Given the system is operational, when an audit request is made by the State of Utah, then the system provides necessary access for assessments.",
+        "Given data is being transferred, when it is identified as Non-Public or State Data, then the system ensures it is not transferred outside the United States without authorization.",
+        "Trust: Given Federal Data is accessed, when it is used, then the system logs the access and ensures confidentiality."
+      ],
+      "blocked_by": [],
+      "owner_agent": "Compliance Team",
+      "failure_paths": [
+        "Unauthorized data transfer attempt",
+        "Audit access failure",
+        "Confidential data breach"
+      ],
+      "task_guidance": "Implement audit logging for all data access and transfers. Ensure compliance with legal requirements for data handling and access.",
+      "due_on": "2026-12-05",
+      "due_baseline_on": "2026-12-05"
+    },
+    {
+      "id": "STORY-012",
+      "title": "Manage Insurance Requirements for Vehicle Coverage",
+      "release": "r2",
+      "fulfills": [
+        "REQ-046"
+      ],
+      "narrative": "As a fleet manager, I want to ensure all vehicles are covered under the CAL insurance policy, so that compliance with insurance requirements is maintained.",
+      "workspace": {
+        "ref": "Fleet Management",
+        "kind": "workspace",
+        "action": "verify insurance"
+      },
+      "acceptance": [
+        "Given a vehicle is added to the system, when it is registered, then the system verifies its insurance coverage under CAL policy.",
+        "Given a vehicle's insurance is about to expire, when the expiration date is near, then the system alerts the fleet manager.",
+        "Trust: Given a vehicle is used, when it is checked out, then the system logs the insurance verification."
+      ],
+      "blocked_by": [
+        "STORY-011"
+      ],
+      "owner_agent": "Fleet Management Team",
+      "failure_paths": [
+        "Vehicle without insurance",
+        "Expired insurance alert failure",
+        "Insurance verification logging failure"
+      ],
+      "task_guidance": "Integrate with CAL insurance database to verify and log vehicle insurance status.",
+      "due_on": "2026-12-13",
+      "due_baseline_on": "2026-12-13"
+    },
+    {
+      "id": "STORY-013",
+      "title": "Support Grade Entry and Synchronization with LMS",
+      "release": "r2",
+      "fulfills": [
+        "REQ-154"
+      ],
+      "narrative": "As an instructor, I want to enter grades and synchronize them with the LMS, so that students' academic performance is accurately tracked.",
+      "workspace": {
+        "ref": "Grade Management",
+        "kind": "workspace",
+        "action": "enter grades"
+      },
+      "acceptance": [
+        "Given a grade is entered, when it is submitted, then the system synchronizes it with the LMS.",
+        "Given a student's performance drops below a threshold, when grades are synchronized, then the system sends an alert to the instructor.",
+        "Trust: Given grades are synchronized, when an error occurs, then the system logs the synchronization attempt and error."
+      ],
+      "blocked_by": [
+        "STORY-011"
+      ],
+      "owner_agent": "Academic Team",
+      "failure_paths": [
+        "Grade synchronization failure",
+        "Alert system failure",
+        "Error logging failure"
+      ],
+      "task_guidance": "Implement grade entry interface and LMS synchronization API. Set up alert system for performance issues.",
+      "due_on": "2026-12-13",
+      "due_baseline_on": "2026-12-13"
+    },
+    {
+      "id": "STORY-014",
+      "title": "Implement SSO and MFA Security Technologies",
+      "release": "r2",
+      "fulfills": [
+        "REQ-159"
+      ],
+      "narrative": "As a system administrator, I want to implement SSO and MFA based on SAML2.0, so that user authentication is secure and streamlined.",
+      "workspace": {
+        "ref": "Authentication Service",
+        "kind": "headless",
+        "action": null
+      },
+      "acceptance": [
+        "Given a user attempts to log in, when SSO is configured, then the system authenticates using SAML2.0.",
+        "Given a user logs in, when MFA is required, then the system prompts for additional authentication.",
+        "Trust: Given a login attempt, when authentication fails, then the system logs the attempt and failure reason."
+      ],
+      "blocked_by": [
+        "STORY-013"
+      ],
+      "owner_agent": "IT Security Team",
+      "failure_paths": [
+        "SSO configuration error",
+        "MFA prompt failure",
+        "Authentication logging failure"
+      ],
+      "task_guidance": "Configure SSO and MFA using SAML2.0. Ensure logging of all authentication attempts and failures.",
+      "due_on": "2026-12-14",
+      "due_baseline_on": "2026-12-14"
+    },
+    {
+      "id": "STORY-015",
+      "title": "Provide Implementation Services and Support",
+      "release": "r2",
+      "fulfills": [
+        "REQ-161"
+      ],
+      "narrative": "As a project manager, I want to provide implementation services including configuration, migration, and deployment support, so that the system is successfully launched.",
+      "workspace": {
+        "ref": "Implementation Service",
+        "kind": "headless",
+        "action": null
+      },
+      "acceptance": [
+        "Given the system is being implemented, when configuration is required, then the system provides necessary tools and support.",
+        "Given data migration is needed, when the process starts, then the system ensures data integrity and completeness.",
+        "Trust: Given deployment is initiated, when an error occurs, then the system logs the deployment attempt and error."
+      ],
+      "blocked_by": [
+        "STORY-014"
+      ],
+      "owner_agent": "Project Management Team",
+      "failure_paths": [
+        "Configuration tool failure",
+        "Data migration error",
+        "Deployment logging failure"
+      ],
+      "task_guidance": "Develop implementation plan including configuration, migration, and deployment steps. Ensure logging of all critical steps.",
+      "due_on": "2026-12-15",
+      "due_baseline_on": "2026-12-15"
+    },
+    {
+      "id": "STORY-016",
+      "title": "Demonstrate College's Expected Outcomes During Trial Testing",
+      "release": "r2",
+      "fulfills": [
+        "REQ-165"
+      ],
+      "narrative": "As a quality assurance manager, I want to demonstrate the College's expected outcomes during trial testing, so that stakeholders are assured of system performance.",
+      "workspace": {
+        "ref": "Trial Testing",
+        "kind": "workspace",
+        "action": "evaluate outcomes"
+      },
+      "acceptance": [
+        "Given trial testing is conducted, when outcomes are evaluated, then the system demonstrates expected performance metrics.",
+        "Given an outcome is not met, when testing concludes, then the system provides a detailed report of discrepancies.",
+        "Trust: Given trial testing is completed, when results are logged, then the system ensures accuracy and completeness of the log."
+      ],
+      "blocked_by": [
+        "STORY-015"
+      ],
+      "owner_agent": "Quality Assurance Team",
+      "failure_paths": [
+        "Outcome evaluation error",
+        "Discrepancy reporting failure",
+        "Testing log accuracy failure"
+      ],
+      "task_guidance": "Conduct trial testing with predefined metrics. Log all results and discrepancies for review.",
+      "due_on": "2026-12-16",
+      "due_baseline_on": "2026-12-16"
+    },
+    {
+      "id": "STORY-017",
+      "title": "Provide Project Outline from Kick-off to Go Live",
+      "release": "r2",
+      "fulfills": [
+        "REQ-166"
+      ],
+      "narrative": "As a project coordinator, I want to provide a project outline from kick-off to go live, including key milestones, so that the project is well-organized and transparent.",
+      "workspace": {
+        "ref": "Project Management",
+        "kind": "workspace",
+        "action": "create outline"
+      },
+      "acceptance": [
+        "Given a project is initiated, when the outline is created, then the system includes all key milestones.",
+        "Given a milestone is reached, when progress is updated, then the system reflects the current status.",
+        "Trust: Given the project outline is updated, when changes occur, then the system logs the update history."
+      ],
+      "blocked_by": [
+        "STORY-016"
+      ],
+      "owner_agent": "Project Coordination Team",
+      "failure_paths": [
+        "Milestone omission",
+        "Progress update error",
+        "Outline update logging failure"
+      ],
+      "task_guidance": "Develop a comprehensive project outline with milestones. Ensure logging of all updates and changes.",
+      "due_on": "2026-12-17",
+      "due_baseline_on": "2026-12-17"
+    }
+  ],
+  "agents": [],
+  "project": {
+    "name": "Tooele Technical College - Student Information System",
+    "descriptor": "A comprehensive Student Information System (SIS) for Tooele Technical College, focusing on integration, data security, compliance, and user-friendly interfaces.",
+    "repo_url": "https://github.com/Akiwam/tooele-sis-command-center",
+    "plan_version": 1,
+    "plan_sha256": "c13f00810695b3ec7c5e3c4e96b550cbe14b5725b240c690bc1b7c031a24262c"
+  },
+  "schedule": {
+    "build_start": "2026-12-03",
+    "build_end": "2026-12-17",
+    "demo_day": "2026-12-17",
+    "build_weeks": 2,
+    "demo_release_key": "r2",
+    "roadmap_release_keys": [],
+    "prep": [
+      {
+        "key": "PREP-1",
+        "title": "Record Your Project Introduction",
+        "due_on": "2026-12-17"
+      },
+      {
+        "key": "PREP-2",
+        "title": "Record Your Working-System Demo",
+        "due_on": "2026-12-17"
+      },
+      {
+        "key": "PREP-3",
+        "title": "Record Your AI Visual Presentation",
+        "due_on": "2026-12-17"
+      },
+      {
+        "key": "PREP-4",
+        "title": "Record Your Stakeholder Update",
+        "due_on": "2026-12-17"
+      },
+      {
+        "key": "PREP-5",
+        "title": "Record Your Final Showcase",
+        "due_on": "2026-12-17"
+      },
+      {
+        "key": "PREP-6",
+        "title": "Present at Demo Day",
+        "due_on": "2026-12-17"
+      }
+    ]
+  },
+  "derived": {
+    "measures": [],
+    "guardrails": [
+      {
+        "id": "REQ-005",
+        "statement": "The system must report unauthorized access, acquisition, disclosure, loss of access, or destruction of data in compliance with the GDPA.",
+        "kind": "hard_rule",
+        "approver": null
+      },
+      {
+        "id": "REQ-011",
+        "statement": "The system must allow the State of Utah or designated third parties to perform assessments, audits, and reviews.",
+        "kind": "approval",
+        "approver": null
+      },
+      {
+        "id": "REQ-025",
+        "statement": "The system must prohibit transferring, storing, or accessing Non-Public and/or State Data outside the United States without explicit authorization.",
+        "kind": "approval",
+        "approver": null
+      },
+      {
+        "id": "REQ-027",
+        "statement": "The system must treat Federal Data as confidential and not divulge it except as necessary for contract performance.",
+        "kind": "hard_rule",
+        "approver": null
+      },
+      {
+        "id": "REQ-112",
+        "statement": "The system must incorporate legal compliance features to ensure indemnification of Tooele Technical College.",
+        "kind": "hard_rule",
+        "approver": null
+      },
+      {
+        "id": "REQ-146",
+        "statement": "The system must meet Title II accessibility standards, WCAG 2.1 Level AA, and provide a SOC 2 Type II report annually.",
+        "kind": "hard_rule",
+        "approver": null
+      },
+      {
+        "id": "REQ-159",
+        "statement": "The system must support SSO and MFA security technologies based on SAML2.0.",
+        "kind": "hard_rule",
+        "approver": null
+      },
+      {
+        "id": "REQ-165",
+        "statement": "The system must demonstrate the College's expected outcomes during trial testing.",
+        "kind": "hard_rule",
+        "approver": null
+      }
+    ],
+    "systems": [
+      "API",
+      "Canvas"
+    ],
+    "roles": [
+      "administrator",
+      "security officer",
+      "registrar",
+      "student",
+      "prospective student",
+      "financial officer",
+      "user",
+      "advisor",
+      "analyst",
+      "compliance officer",
+      "fleet manager",
+      "instructor"
+    ],
+    "counts": {
+      "requirements_total": 25,
+      "requirements_by_kind": {
+        "CONSTRAINT": 1,
+        "FUNC": 16,
+        "SAFE": 8
+      },
+      "stories_total": 17,
+      "releases_total": 3,
+      "agents_total": 0,
+      "failure_paths_total": 66,
+      "agents_by_autonomy": {}
+    },
+    "understanding": {
+      "entries": [],
+      "unanswered": []
+    },
+    "handoffs": [],
+    "artifacts": []
+  }
+}
