@@ -6,6 +6,43 @@ As a builder, I want one page that shows what I am building and how far along it
 **Owner:** you, with Claude Code
 **Blocked by:** nothing — this is the first thing you build
 
+## What the platform understands about this project
+
+Built from revision 1 of what you confirmed. If you correct
+something later, this section is regenerated and the plan records the newer revision.
+
+### Found in your build, not yet confirmed by you
+
+- **What a person checks before it acts.** Two approval guardrails, REQ-011 (State audits) and REQ-025 (data outside the United States), have no named approver.
+- **What it has to live with.** The Command Center is a static page with hash routes (#/tab/detail), reading .colaberry/*.json at runtime. (because GitHub Pages serves the repo root, and a static page cannot hold an API key.)
+- **What it has to live with.** All colours live in one file with a neutral palette until brand colours are chosen. (because Rebranding becomes a one-file change.)
+- **What it has to live with.** The proposed data model names the learning platform generically (LMS) and marks it external; no table is named after a vendor. (because The system stores enrolments and grades; the LMS is a system it talks to.)
+- **What it has to live with.** System status (API, Canvas) cannot be checked from a static page, so every indicator stays grey until the running system reports.
+- **What it has to live with.** Agents tab shows story owners, not AI agents, because plan.agents is empty.
+- **What it has to live with.** The knowledge-base question box is a local text search over the loaded files, not a model.
+
+### Still unanswered
+
+None of these blocks the build, and none of them is a mistake. They are listed
+because a gap you can see on day one is cheaper than the same gap found by a
+story in week six.
+
+- the systems it must read from and write to are not settled
+- what it does when it is uncertain is undecided
+- there is no baseline, so nothing can be measured against it later
+- the call being handed over has not been described
+- who actually uses this is unrecorded
+- what starts it, and how often, is unknown
+- no one has said what would make this impressive
+- the one-sentence purpose is not written down
+
+Forward repair, not backfill: if the plan or the repository already answers one of
+these, record it in `.colaberry/enrichment/STORY-000.json` with the file or commit that
+shows it, and the platform files it against the right question on your next push. Do
+not invent an answer; an honest gap is worth more than a plausible one.
+
+---
+
 ## The requirement this satisfies
 
 None of yours, and that is deliberate. The Command Center is the window onto your
@@ -186,6 +223,19 @@ Give it a question box that answers from the data on this page and cites which t
 The tables behind all of the above, with fields and relationships. Derive them from your own requirements — they are listed in full further down. Work through each one and ask what it has to store and what that thing is called in your domain. Do not name a table after a vendor: HelloSign is a system you talk to, an agreement is a thing you store. This is a starting point, not the answer — show me the model before you create the tables.
 Draw the diagram at runtime from `plan.derived.artifacts`, so it follows the plan. The proposed tables and fields are the student's own design, not plan content, so they live in `command-center/data-model.json` and are labelled "proposed, not built" on screen. That file is the one place this tab may read besides the plan, and it does not break the rule that plan content is never hard-coded.
 **What good looks like:** an entity-relationship diagram: a box per entity with its key fields, lines for the relationships with their cardinality, external inputs and outputs drawn at the edges. Each entity drills into its fields, which agents write it, which read it, and which requirements it serves.
+
+### 10. Potential ROI and time savings
+Source: `plan.derived.understanding.entries` for the two numbers the student actually stated: the entry under dimension `current_workflow` that answers "How many, in a normal week and on the busiest" (the volume), and the entry under `pain_points` that answers "How long it takes today, or how often it goes wrong" (the baseline). Also `plan.stories[].workspace.kind` for which work still puts a person in front of a screen, `plan.agents[].autonomy_level` and `plan.agents[].approval_gates` for the review a person still owes, and `plan.releases[].starts_on` for when each saving could begin.
+This tab states no return figure of its own, and that is deliberate rather than cautious. Two numbers here came from the student and are quoted as theirs. Every other input is a control the reader moves: volume, minutes per item today, minutes per item once the agent runs it, minutes a reviewer spends releasing a gated action, the loaded hourly rate, and what the build itself cost. A number the reader chose is an assumption they own. A number we chose for them is a claim we cannot support, and this product does not ship those.
+Never pre-fill a rate, a volume or a duration the student did not state. Where the intake has no answer, the control starts empty, the figures below it read "set an assumption to see this", and the tab still renders, because an empty model is honest and a guessed one is not. Where the intake does have an answer, seed the control with it, show the student's own sentence beside it in quotes, and mark the control "as you stated it" until the reader moves it, at which point it is marked "your assumption".
+Label every derived figure with the arithmetic that produced it, in one line a reader can check: hours a week saved is volume times minutes saved per item, divided by sixty. Nothing on this tab may appear without the inputs that produced it being visible on the same screen.
+
+What your own plan already says about where the time goes:
+- **4 of 17 stories are headless**, with no human surface at all, and **13 put a person in front of a screen**. Headless work is where the time comes back; workspace work is where it moves rather than disappears.
+- **3 releases**, so the saving arrives in stages rather than at once. Phase it by `starts_on` and show nothing before the first release ships.
+
+**What good looks like:** a savings waterfall across the top: hours a week today, minus what goes headless, minus what shrinks but stays human, plus the review time the gates add back, ending at hours a week saved. Every bar is drawn from the controls and every bar is labelled with its own arithmetic. Under it, the assumption panel: one labelled slider per input, each showing its current value and whether it came from the student or from the reader, and a reset that returns every control to what the intake stated. The whole page recomputes as a slider moves, with no save and no server call. Beside the waterfall, a flow of where an item travels today versus once this runs, the two paths drawn one above the other so the removed steps are visibly removed. Then a per-release timeline showing when each saving starts, and a table of every agent with its autonomy, its gates, the minutes assigned to each and the hours that agent is responsible for. Color every figure by confidence, not by size: green where the input came from the student, amber where the reader set it, grey and hatched where nothing is set yet. A reader must be able to tell at a glance how much of the total rests on their own guesses, and the page says that share out loud as a sentence.
+Include a one-line statement of what would turn this from a model into a measurement: the system logging how long each run actually took, and how often a gate was released without a change. Until that exists, the page header says "modelled, not measured", and it says it every time, not only the first.
 
 ## Sample data and real data
 One global switch, visible on every tab. **Sample** fills the whole Command Center with believable made-up data so you can see the shape of it on day one. **Real** shows only what your system has actually produced — which on day one is almost nothing, and that is the point. Sample data must be visibly labelled as sample on every screen it appears on. Nobody should ever demo sample data by accident.

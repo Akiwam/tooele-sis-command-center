@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-09T05:02:45.977Z",
+  "generated_at": "2026-12-10T04:42:06.371Z",
   "plan_version": 1,
   "plan_sha256": "c13f00810695b3ec7c5e3c4e96b550cbe14b5725b240c690bc1b7c031a24262c",
-  "correlation_id": "129f9ed1-9c07-4cf8-b93e-ffdad12aba91",
+  "correlation_id": "13aee7d5-da1b-4f2a-84a3-a6590ffeb61d",
   "project_id": "0e62ad92-f44f-4a83-a277-231bec77420d",
   "truth_revision": null,
   "files": [
@@ -104,7 +104,7 @@
     },
     {
       "path": "docs/stories/STORY-000.md",
-      "sha256": "ad69b7f85db13bfa791622022098e85cefa378ea8f921b0e6166d107dc366b7c"
+      "sha256": "1024338ff89779508e3df8e98c148f9f75048a6ee2747078bd1b5a704579e1ee"
     },
     {
       "path": "docs/stories/STORY-900.md",
@@ -112,7 +112,7 @@
     },
     {
       "path": "docs/demo-kit/index.html",
-      "sha256": "216f4566ed9b965abdf255e450f3f7beec132b8561a4cba1362df90348d09aae"
+      "sha256": "9c61bbfc4468e92e32fbb4775ab13c42308d3452fc6e1b408be842d0373411d9"
     },
     {
       "path": "docs/demo-kit/scaffold-demo-spec.mjs",
@@ -140,11 +140,11 @@
     },
     {
       "path": ".colaberry/plan.json",
-      "sha256": "350215608a361a07c373366fb935a6ed478dd0c1f2f245ff22a0fe3c94de2e2e"
+      "sha256": "4c8c85b1bea936c8ba800a388d9691a74f5a7ffa17853b8decfc9bd41cdaca98"
     },
     {
       "path": ".colaberry/progress.json",
-      "sha256": "17a8f05abe494a35d5da6e88798d30e9c6d950dda53587510d8356f5e173aa18"
+      "sha256": "0e3fac5d3f1a9d9e1cc7917d7022f2f62a3dd425d762f54bc48103b318b3fb33"
     },
     {
       "path": ".colaberry/profile.json",

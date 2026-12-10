@@ -3,13 +3,13 @@
   "project": "Tooele Technical College - Student Information System",
   "totals": {
     "stories_total": 19,
-    "stories_verified": 0,
+    "stories_verified": 2,
     "stories_submitted": 0,
-    "stories_in_progress": 0,
-    "stories_not_started": 19,
+    "stories_in_progress": 17,
+    "stories_not_started": 0,
     "criteria_total": 62,
-    "criteria_passed": 0,
-    "points_awarded": 0
+    "criteria_passed": 11,
+    "points_awarded": 84
   },
   "stories": [
     {
@@ -43,21 +43,15 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 5,
         "criteria_total": 5,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given the Command Center, when it is opened, then every tab is reachable and every card drills down one level.",
-          "Given sample mode, when any tab is shown, then the sample data is visibly labelled as sample.",
-          "Given the Command Center, when any tab renders, then .colaberry/plan.json and .colaberry/progress.json are both committed in this repo and every tab reads its content from them at runtime rather than from hard-coded values.",
-          "Given the Command Center, when any tab is shown, then .colaberry/manifest.json is committed in this repo and every tab shows how old that data is and warns when the age exceeds a week.",
-          "Trust — no tab shows a number, a connection or a result the project has not actually produced."
-        ]
+        "verified_at": "2026-12-09T05:22:36.086Z",
+        "commit_sha": "df3389a5101f8e4febc3c2d8db56b5ea05452c51",
+        "commit_url": "https://github.com/Akiwam/tooele-sis-command-center/commit/df3389a5101f8e4febc3c2d8db56b5ea05452c51",
+        "commit_at": "2026-12-09T05:22:31Z",
+        "points_awarded": 42,
+        "outstanding": []
       }
     },
     {
@@ -83,7 +77,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -121,7 +115,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -159,7 +153,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -197,7 +191,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -235,7 +229,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -273,7 +267,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -311,7 +305,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -349,7 +343,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -387,7 +381,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -425,7 +419,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -463,7 +457,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -501,7 +495,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -539,7 +533,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -577,7 +571,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -615,7 +609,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -653,7 +647,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -691,7 +685,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -752,22 +746,15 @@
       "notes": "Pipeline demo for the registrar (Marisol Pratt, fictional) on Wed Dec 9, 10:20 AM: two course starts waiting on her; approving one posts its held tuition charge, queues it for Canvas and logs a line signed by her. Static checks: node tools/check-demo-spec.mjs demo/demo-spec.json .colaberry/plan.json. Clicked through in headless Chrome: every nav screen, one record per list, the decision ripple and Reset demo. Data model moved to the demo-kit tables[] format (Data model tab reads either).",
       "updated_at": "2026-12-10T04:31:18.934Z",
       "verification": {
-        "state": "not_started",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 6,
         "criteria_total": 6,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given the demo, when demo/index.html is opened, then every screen in its navigation is reachable and every record opens one level down.",
-          "Given any demo screen, when it is shown, then a permanent banner says the data is sample data and names the plan version the demo was built from.",
-          "Given the demo, when any screen renders, then demo/demo-spec.json is committed in this repo and every screen, row and count comes from that file rather than from values typed into the page.",
-          "Given .colaberry/plan.json, when the demo is built, then every story with a workspace has a screen or a stated reason for having none, and every agent and every guardrail in the plan appears in the demo.",
-          "Given the Command Center, when it is opened, then it links to the demo and shows none of the demo's sample values as its own.",
-          "Trust — no sample row breaks a guardrail in the plan, and no restricted field holds a value."
-        ]
+        "verified_at": "2026-12-10T04:31:30.353Z",
+        "commit_sha": "66af5d734c6be3beb035687a91654b50e4f0f7a7",
+        "commit_url": "https://github.com/Akiwam/tooele-sis-command-center/commit/66af5d734c6be3beb035687a91654b50e4f0f7a7",
+        "commit_at": "2026-12-10T04:31:24Z",
+        "points_awarded": 42,
+        "outstanding": []
       }
     }
   ]

@@ -1095,8 +1095,60 @@
       "agents_by_autonomy": {}
     },
     "understanding": {
-      "entries": [],
-      "unanswered": []
+      "entries": [
+        {
+          "dimension": "approval_points",
+          "heading": "What a person checks before it acts",
+          "statement": "Two approval guardrails, REQ-011 (State audits) and REQ-025 (data outside the United States), have no named approver.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Agents tab shows story owners, not AI agents, because plan.agents is empty.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "All colours live in one file with a neutral palette until brand colours are chosen. (because Rebranding becomes a one-file change.)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "System status (API, Canvas) cannot be checked from a static page, so every indicator stays grey until the running system reports.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The Command Center is a static page with hash routes (#/tab/detail), reading .colaberry/*.json at runtime. (because GitHub Pages serves the repo root, and a static page cannot hold an API key.)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The knowledge-base question box is a local text search over the loaded files, not a model.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The proposed data model names the learning platform generically (LMS) and marks it external; no table is named after a vendor. (because The system stores enrolments and grades; the LMS is a system it talks to.)",
+          "standing": "from_build"
+        }
+      ],
+      "unanswered": [
+        "no one has said what would make this impressive",
+        "the call being handed over has not been described",
+        "the one-sentence purpose is not written down",
+        "the systems it must read from and write to are not settled",
+        "there is no baseline, so nothing can be measured against it later",
+        "what it does when it is uncertain is undecided",
+        "what starts it, and how often, is unknown",
+        "who actually uses this is unrecorded"
+      ]
     },
     "handoffs": [],
     "artifacts": []
