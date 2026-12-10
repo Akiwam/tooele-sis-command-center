@@ -756,6 +756,23 @@
         "points_awarded": 42,
         "outstanding": []
       }
+    },
+    {
+      "id": "STORY-P1",
+      "criteria": [
+        {
+          "text": "Given the proposal blueprint, when P1 is done, then the scoring rubric, the forms and the page limits are written down from it, each with its source.",
+          "passed": true
+        },
+        {
+          "text": "Given the Command Center (STORY-000) and the connected demo (STORY-900), when P1 is done, then both have been opened and are recorded as the working system the proposal starts from.",
+          "passed": true
+        },
+        {
+          "text": "Given P1 is orientation only, when P1 is done, then no proposal draft has been produced.",
+          "passed": true
+        }
+      ]
     }
   ]
 }
