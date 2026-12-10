@@ -1,0 +1,9 @@
+{
+  "kind": "pipeline",
+  "why": "Open entry means a student can start any day, so the registrar's question is never \"what term is it\" but \"where is each student stuck between asking to start a course and finishing it\".",
+  "evidence": [
+    { "entity": "enrollment", "field": "status" },
+    { "entity": "enrollment", "field": "start_on" },
+    { "entity": "student_application", "field": "status" }
+  ]
+}

@@ -1,0 +1,2736 @@
+{
+  "schema_version": 2,
+  "environment": "demo",
+  "events": [
+    {
+      "event_id": "ev01",
+      "occurred_at": "2026-12-07T13:50:00-07:00",
+      "work_id": "e101",
+      "trace_id": "trace-e101",
+      "parent_event_id": null,
+      "actor": {
+        "type": "system",
+        "id": "sis-enrollment-service",
+        "label": "SIS enrollment service",
+        "verified": false
+      },
+      "human_owner_id": "u101",
+      "action": "Checked Kai Nakamura's documents against the Medical Assistant admission requirements",
+      "status": "succeeded",
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "reason_summary": "Every application is checked against its own program before a person decides.",
+      "evidence_refs": [
+        "application a101"
+      ],
+      "policy_refs": [
+        "REQ-065",
+        "REQ-155"
+      ],
+      "approval": {
+        "required": true,
+        "status": "granted",
+        "assigned_to": "u101"
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev02",
+      "occurred_at": "2026-12-07T14:10:00-07:00",
+      "work_id": "e101",
+      "trace_id": "trace-e101",
+      "parent_event_id": "ev01",
+      "actor": {
+        "type": "human",
+        "id": "u101",
+        "label": "Marisol Pratt",
+        "verified": false
+      },
+      "human_owner_id": "u101",
+      "action": "Accepted Kai Nakamura's application",
+      "status": "succeeded",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "reason_summary": "Admission is a decision the college keeps for a person.",
+      "evidence_refs": [
+        "application a101"
+      ],
+      "policy_refs": [
+        "REQ-065"
+      ],
+      "approval": {
+        "required": true,
+        "status": "granted",
+        "assigned_to": "u101"
+      },
+      "side_effects": [
+        "Application a101 accepted"
+      ],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev03",
+      "occurred_at": "2026-12-07T14:11:00-07:00",
+      "work_id": "e101",
+      "trace_id": "trace-e101",
+      "parent_event_id": "ev02",
+      "actor": {
+        "type": "system",
+        "id": "sis-enrollment-service",
+        "label": "SIS enrollment service",
+        "verified": false
+      },
+      "human_owner_id": "u101",
+      "action": "Emailed Kai the acceptance",
+      "status": "succeeded",
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "reason_summary": "The acceptance was granted by the registrar.",
+      "evidence_refs": [
+        "message m101"
+      ],
+      "policy_refs": [
+        "REQ-156"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "Email m101 sent"
+      ],
+      "reversible": false,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev04",
+      "occurred_at": "2026-12-08T18:22:00-07:00",
+      "work_id": "e101",
+      "trace_id": "trace-e101",
+      "parent_event_id": null,
+      "actor": {
+        "type": "human",
+        "id": "s101",
+        "label": "Kai Nakamura (student)",
+        "verified": false
+      },
+      "human_owner_id": "u101",
+      "action": "Asked to start Clinical Procedures on Dec 10",
+      "status": "succeeded",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "reason_summary": "Open entry: a student picks their own start day.",
+      "evidence_refs": [
+        "enrollment e101"
+      ],
+      "policy_refs": [
+        "REQ-068",
+        "REQ-164"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev05",
+      "occurred_at": "2026-12-08T18:23:00-07:00",
+      "work_id": "e101",
+      "trace_id": "trace-e101",
+      "parent_event_id": "ev04",
+      "actor": {
+        "type": "system",
+        "id": "sis-enrollment-service",
+        "label": "SIS enrollment service",
+        "verified": false
+      },
+      "human_owner_id": "u106",
+      "action": "Priced tuition at the Dec 10 rate and held the charge",
+      "status": "succeeded",
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "reason_summary": "Tuition is priced by course start date.",
+      "evidence_refs": [
+        "charge ch101"
+      ],
+      "policy_refs": [
+        "REQ-153"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "Charge ch101 created, held"
+      ],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev06",
+      "occurred_at": "2026-12-08T18:23:00-07:00",
+      "work_id": "e101",
+      "trace_id": "trace-e101",
+      "parent_event_id": "ev05",
+      "actor": {
+        "type": "system",
+        "id": "sis-enrollment-service",
+        "label": "SIS enrollment service",
+        "verified": false
+      },
+      "human_owner_id": "u101",
+      "action": "Held the start for the registrar: first course after admission",
+      "status": "queued",
+      "risk_level": "medium",
+      "autonomy_tier": "A2",
+      "reason_summary": "A first start waits for the registrar before anything is posted or sent to Canvas.",
+      "evidence_refs": [
+        "enrollment e101"
+      ],
+      "policy_refs": [
+        "REQ-068"
+      ],
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "assigned_to": "u101"
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev07",
+      "occurred_at": "2026-12-09T07:40:00-07:00",
+      "work_id": "e102",
+      "trace_id": "trace-e102",
+      "parent_event_id": null,
+      "actor": {
+        "type": "human",
+        "id": "s105",
+        "label": "Logan Pierce (student)",
+        "verified": false
+      },
+      "human_owner_id": "u101",
+      "action": "Asked to start Blueprint Reading on Dec 14",
+      "status": "succeeded",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "reason_summary": "Returning after a withdrawal on Nov 9.",
+      "evidence_refs": [
+        "enrollment e102"
+      ],
+      "policy_refs": [
+        "REQ-068"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev08",
+      "occurred_at": "2026-12-09T07:41:00-07:00",
+      "work_id": "e102",
+      "trace_id": "trace-e102",
+      "parent_event_id": "ev07",
+      "actor": {
+        "type": "system",
+        "id": "sis-enrollment-service",
+        "label": "SIS enrollment service",
+        "verified": false
+      },
+      "human_owner_id": "u101",
+      "action": "Priced tuition at the Dec 14 rate and held the start for the registrar",
+      "status": "queued",
+      "risk_level": "medium",
+      "autonomy_tier": "A2",
+      "reason_summary": "A return after a withdrawal waits for the registrar.",
+      "evidence_refs": [
+        "charge ch102"
+      ],
+      "policy_refs": [
+        "REQ-153"
+      ],
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "assigned_to": "u101"
+      },
+      "side_effects": [
+        "Charge ch102 created, held"
+      ],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev09",
+      "occurred_at": "2026-12-08T14:40:00-07:00",
+      "work_id": "e105",
+      "trace_id": "trace-e105",
+      "parent_event_id": null,
+      "actor": {
+        "type": "human",
+        "id": "u106",
+        "label": "Grace Lund",
+        "verified": false
+      },
+      "human_owner_id": "u106",
+      "action": "Posted tuition for Hana Yoshida's Dec 11 start",
+      "status": "succeeded",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "reason_summary": "A scheduled start is billed at its own start-date rate.",
+      "evidence_refs": [
+        "charge ch105"
+      ],
+      "policy_refs": [
+        "REQ-153"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "Charge ch105 posted"
+      ],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev10",
+      "occurred_at": "2026-12-09T06:00:00-07:00",
+      "work_id": "e105",
+      "trace_id": "trace-e105",
+      "parent_event_id": "ev09",
+      "actor": {
+        "type": "system",
+        "id": "sis-canvas-sync",
+        "label": "SIS Canvas sync (simulated)",
+        "verified": false
+      },
+      "human_owner_id": "u101",
+      "action": "Sent Hana Yoshida's enrollment to Canvas",
+      "status": "failed",
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "reason_summary": "Canvas did not answer within the 30-second timeout. Nothing was written to Canvas.",
+      "evidence_refs": [
+        "enrollment e105"
+      ],
+      "policy_refs": [
+        "REQ-001",
+        "REQ-144"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": "#canvas-sync",
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev11",
+      "occurred_at": "2026-12-09T10:15:00-07:00",
+      "work_id": "e105",
+      "trace_id": "trace-e105",
+      "parent_event_id": "ev10",
+      "actor": {
+        "type": "system",
+        "id": "sis-canvas-sync",
+        "label": "SIS Canvas sync (simulated)",
+        "verified": false
+      },
+      "human_owner_id": "u101",
+      "action": "Retrying the enrollment send to Canvas (attempt 2 of 3)",
+      "status": "executing",
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "reason_summary": "Retries are capped at three, and a send cannot create a duplicate enrollment.",
+      "evidence_refs": [
+        "enrollment e105"
+      ],
+      "policy_refs": [
+        "REQ-001"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev12",
+      "occurred_at": "2026-12-08T15:05:00-07:00",
+      "work_id": "e106",
+      "trace_id": "trace-e106",
+      "parent_event_id": null,
+      "actor": {
+        "type": "human",
+        "id": "u105",
+        "label": "Nora Bishop",
+        "verified": false
+      },
+      "human_owner_id": "u105",
+      "action": "Entered the final grade for Medical Office Administration (A-)",
+      "status": "succeeded",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "reason_summary": "The instructor owns the grade.",
+      "evidence_refs": [
+        "grade g101"
+      ],
+      "policy_refs": [
+        "REQ-154"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev13",
+      "occurred_at": "2026-12-08T15:06:00-07:00",
+      "work_id": "e106",
+      "trace_id": "trace-e106",
+      "parent_event_id": "ev12",
+      "actor": {
+        "type": "system",
+        "id": "sis-canvas-sync",
+        "label": "SIS Canvas sync (simulated)",
+        "verified": false
+      },
+      "human_owner_id": "u105",
+      "action": "Sent the final grade to Canvas",
+      "status": "succeeded",
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "reason_summary": "Grades are kept in step with the LMS.",
+      "evidence_refs": [
+        "grade g101"
+      ],
+      "policy_refs": [
+        "REQ-154"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "Canvas gradebook updated (simulated)"
+      ],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev14",
+      "occurred_at": "2026-12-08T15:06:00-07:00",
+      "work_id": "e106",
+      "trace_id": "trace-e106",
+      "parent_event_id": "ev13",
+      "actor": {
+        "type": "system",
+        "id": "sis-enrollment-service",
+        "label": "SIS enrollment service",
+        "verified": false
+      },
+      "human_owner_id": "u101",
+      "action": "Marked the course completed and recalculated Amara's expected finish",
+      "status": "succeeded",
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "reason_summary": "Expected completion moves as courses finish.",
+      "evidence_refs": [
+        "enrollment e106"
+      ],
+      "policy_refs": [
+        "REQ-164"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "Enrollment e106 completed"
+      ],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev15",
+      "occurred_at": "2026-12-09T08:02:00-07:00",
+      "work_id": "e104",
+      "trace_id": "trace-e104",
+      "parent_event_id": null,
+      "actor": {
+        "type": "human",
+        "id": "u104",
+        "label": "Priya Raman",
+        "verified": false
+      },
+      "human_owner_id": "u104",
+      "action": "Entered the Unit 2 grade (64%)",
+      "status": "succeeded",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "reason_summary": "The instructor owns the grade.",
+      "evidence_refs": [
+        "grade g103"
+      ],
+      "policy_refs": [
+        "REQ-154"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev16",
+      "occurred_at": "2026-12-09T08:02:00-07:00",
+      "work_id": "e104",
+      "trace_id": "trace-e104",
+      "parent_event_id": "ev15",
+      "actor": {
+        "type": "system",
+        "id": "sis-enrollment-service",
+        "label": "SIS enrollment service",
+        "verified": false
+      },
+      "human_owner_id": "u102",
+      "action": "Raised a performance alert to the advisor",
+      "status": "succeeded",
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "reason_summary": "The grade is below the program's alert line.",
+      "evidence_refs": [
+        "grade g103"
+      ],
+      "policy_refs": [
+        "REQ-154"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "Alert to advisor u102"
+      ],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev17",
+      "occurred_at": "2026-12-09T08:05:00-07:00",
+      "work_id": "e104",
+      "trace_id": "trace-e104",
+      "parent_event_id": "ev16",
+      "actor": {
+        "type": "human",
+        "id": "u102",
+        "label": "Evan Holt",
+        "verified": false
+      },
+      "human_owner_id": "u102",
+      "action": "Texted Tyler to book a check-in",
+      "status": "succeeded",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "reason_summary": "An alert reaches a person; a person decides what the student hears.",
+      "evidence_refs": [
+        "message m102"
+      ],
+      "policy_refs": [
+        "REQ-156"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "Text m102 sent"
+      ],
+      "reversible": false,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev18",
+      "occurred_at": "2026-12-09T09:41:00-07:00",
+      "work_id": "e103",
+      "trace_id": "trace-e103",
+      "parent_event_id": null,
+      "actor": {
+        "type": "human",
+        "id": "u103",
+        "label": "Dale Whitaker",
+        "verified": false
+      },
+      "human_owner_id": "u103",
+      "action": "Entered the Unit 5 grade (88%)",
+      "status": "succeeded",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "reason_summary": "The instructor owns the grade.",
+      "evidence_refs": [
+        "grade g104"
+      ],
+      "policy_refs": [
+        "REQ-154"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev19",
+      "occurred_at": "2026-12-09T09:42:00-07:00",
+      "work_id": "e103",
+      "trace_id": "trace-e103",
+      "parent_event_id": "ev18",
+      "actor": {
+        "type": "system",
+        "id": "sis-canvas-sync",
+        "label": "SIS Canvas sync (simulated)",
+        "verified": false
+      },
+      "human_owner_id": "u103",
+      "action": "Sent the Unit 5 grade to Canvas",
+      "status": "failed",
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "reason_summary": "Canvas refused it: the Unit 5 assignment was not published yet. Nothing was written.",
+      "evidence_refs": [
+        "grade g104"
+      ],
+      "policy_refs": [
+        "REQ-154"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": "#grades",
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev20",
+      "occurred_at": "2026-12-09T10:05:00-07:00",
+      "work_id": "e103",
+      "trace_id": "trace-e103",
+      "parent_event_id": "ev19",
+      "actor": {
+        "type": "system",
+        "id": "sis-canvas-sync",
+        "label": "SIS Canvas sync (simulated)",
+        "verified": false
+      },
+      "human_owner_id": "u103",
+      "action": "Queued the Unit 5 grade to send again once the assignment is published",
+      "status": "queued",
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "reason_summary": "The failure is logged with the attempt, and the grade waits rather than being dropped.",
+      "evidence_refs": [
+        "grade g104"
+      ],
+      "policy_refs": [
+        "REQ-154"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev21",
+      "occurred_at": "2026-11-02T09:00:00-07:00",
+      "work_id": "e108",
+      "trace_id": "trace-e108",
+      "parent_event_id": null,
+      "actor": {
+        "type": "system",
+        "id": "sis-enrollment-service",
+        "label": "SIS enrollment service",
+        "verified": false
+      },
+      "human_owner_id": "u106",
+      "action": "Posted tuition for SMAW Fundamentals at the Nov 2 rate",
+      "status": "reverted",
+      "risk_level": "low",
+      "autonomy_tier": "A2",
+      "reason_summary": "Reversed when Logan withdrew in his first week.",
+      "evidence_refs": [
+        "charge ch107"
+      ],
+      "policy_refs": [
+        "REQ-153"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "Charge ch107 posted, then voided"
+      ],
+      "reversible": true,
+      "recovery_ref": "#charges",
+      "environment": "demo"
+    },
+    {
+      "event_id": "ev22",
+      "occurred_at": "2026-11-09T10:00:00-07:00",
+      "work_id": "e108",
+      "trace_id": "trace-e108",
+      "parent_event_id": "ev21",
+      "actor": {
+        "type": "human",
+        "id": "u101",
+        "label": "Marisol Pratt",
+        "verified": false
+      },
+      "human_owner_id": "u101",
+      "action": "Recorded Logan Pierce's withdrawal and voided the charge",
+      "status": "succeeded",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "reason_summary": "A withdrawal is recorded by the registrar.",
+      "evidence_refs": [
+        "enrollment e108"
+      ],
+      "policy_refs": [
+        "REQ-153"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "Charge ch107 void"
+      ],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo"
+    }
+  ],
+  "source": {
+    "project": "Tooele Technical College - Student Information System",
+    "plan_version": "1",
+    "plan_sha256": "c13f00810695b3ec7c5e3c4e96b550cbe14b5725b240c690bc1b7c031a24262c",
+    "generated_at": "2026-12-09T05:02:45.977Z",
+    "seed": "3242131585",
+    "kit_version": "d1db3c54d4c2",
+    "refined": true
+  },
+  "app": {
+    "name": "Tooele Technical College - Student Information System",
+    "descriptor": "A comprehensive Student Information System (SIS) for Tooele Technical College, focusing on integration, data security, compliance, and user-friendly interfaces.",
+    "accent": "#C20E1E",
+    "persona": {
+      "name": "Marisol Pratt",
+      "role": "Registrar"
+    },
+    "clock": "Wednesday, December 9, 10:20 AM",
+    "command_center_href": "../index.html",
+    "operating_model": {
+      "kind": "pipeline",
+      "why": "Open entry means a student can start any day, so the registrar's question is never \"what term is it\" but \"where is each student stuck between asking to start a course and finishing it\".",
+      "evidence": [
+        {
+          "entity": "enrollment",
+          "field": "status"
+        },
+        {
+          "entity": "enrollment",
+          "field": "start_on"
+        },
+        {
+          "entity": "student_application",
+          "field": "status"
+        }
+      ]
+    },
+    "log": {
+      "entity": "audit_event",
+      "time": "at",
+      "actor": "actor_id",
+      "kind": "actor_kind",
+      "text": "action"
+    }
+  },
+  "nav": [
+    {
+      "group": "Registrar",
+      "items": [
+        {
+          "screen": "board",
+          "label": "Where every start is",
+          "icon": "flow"
+        },
+        {
+          "screen": "approvals",
+          "label": "Waiting on you",
+          "icon": "check",
+          "badge": {
+            "entity": "enrollment",
+            "where": {
+              "status": "awaiting_approval"
+            },
+            "tone": "attention"
+          }
+        },
+        {
+          "screen": "applications",
+          "label": "Applications",
+          "icon": "doc",
+          "badge": {
+            "entity": "student_application",
+            "where": {
+              "status": "documents_missing"
+            },
+            "tone": "attention"
+          }
+        },
+        {
+          "screen": "students",
+          "label": "Students",
+          "icon": "people"
+        }
+      ]
+    },
+    {
+      "group": "Across the college",
+      "items": [
+        {
+          "screen": "canvas-sync",
+          "label": "Canvas sync",
+          "icon": "flow"
+        },
+        {
+          "screen": "grades",
+          "label": "Grades",
+          "icon": "list"
+        },
+        {
+          "screen": "charges",
+          "label": "Tuition",
+          "icon": "grid"
+        },
+        {
+          "screen": "messages",
+          "label": "Messages",
+          "icon": "doc"
+        },
+        {
+          "screen": "vehicles",
+          "label": "Vehicles",
+          "icon": "calendar"
+        }
+      ]
+    },
+    {
+      "group": "Trust",
+      "items": [
+        {
+          "screen": "activity",
+          "label": "Activity log",
+          "icon": "list"
+        },
+        {
+          "screen": "incidents",
+          "label": "Data incidents",
+          "icon": "shield"
+        },
+        {
+          "screen": "staff-accounts",
+          "label": "Staff accounts",
+          "icon": "people"
+        },
+        {
+          "screen": "who-does-what",
+          "label": "Who does what",
+          "icon": "flow"
+        },
+        {
+          "screen": "rules",
+          "label": "Rules",
+          "icon": "shield"
+        }
+      ]
+    }
+  ],
+  "screens": {
+    "board": {
+      "type": "board",
+      "title": "Where every course start is",
+      "subtitle": "Open entry: a student can start any day. Each card is one student in one course, in the stage it has reached this morning.",
+      "entity": "enrollment",
+      "stages": "status",
+      "card_title": "{student_id}",
+      "facts": [
+        "course_id",
+        "start_on",
+        "canvas_sync"
+      ],
+      "from": [
+        "STORY-003"
+      ],
+      "release": "r2"
+    },
+    "approvals": {
+      "type": "queue",
+      "title": "Waiting on you",
+      "subtitle": "Course starts the system has priced and held. Nothing is posted or sent to Canvas until you decide.",
+      "entity": "enrollment",
+      "pending": {
+        "status": "awaiting_approval"
+      },
+      "card_title": "{student_id} · {course_id}",
+      "summary": "{approval_reason}",
+      "facts": [
+        "start_on",
+        "expected_end_on",
+        "canvas_sync"
+      ],
+      "columns": [
+        "status",
+        "start_on",
+        "canvas_sync"
+      ],
+      "from": [
+        "STORY-004",
+        "STORY-003"
+      ],
+      "release": "r2",
+      "actions": [
+        {
+          "label": "Approve the start",
+          "tone": "primary",
+          "set": {
+            "status": "scheduled",
+            "canvas_sync": "pending"
+          },
+          "also": [
+            {
+              "entity": "charge",
+              "where": {
+                "enrollment_id": "{id}"
+              },
+              "set": {
+                "status": "posted"
+              }
+            }
+          ],
+          "log": "Approved the {start_on} start: {student_id} in {course_id}. Tuition posted and the enrollment queued for Canvas.",
+          "toast": "Approved. Tuition is posted and {student_id} is on the way to Canvas."
+        },
+        {
+          "label": "Decline",
+          "set": {
+            "status": "withdrawn"
+          },
+          "also": [
+            {
+              "entity": "charge",
+              "where": {
+                "enrollment_id": "{id}"
+              },
+              "set": {
+                "status": "void"
+              }
+            }
+          ],
+          "log": "Declined the {start_on} start: {student_id} in {course_id}. The held tuition was voided.",
+          "toast": "Declined. The held charge is void and nothing went to Canvas."
+        }
+      ]
+    },
+    "applications": {
+      "type": "list",
+      "title": "Applications",
+      "subtitle": "Online applications and their documents, newest first.",
+      "entity": "student_application",
+      "filter": "status",
+      "columns": [
+        "program_id",
+        "status",
+        "submitted_at",
+        "decided_at"
+      ],
+      "from": [
+        "STORY-005"
+      ],
+      "release": "r2"
+    },
+    "students": {
+      "type": "list",
+      "title": "Students",
+      "subtitle": "Each student moves at their own pace, one course at a time.",
+      "entity": "student",
+      "filter": "program_id",
+      "columns": [
+        "program_id",
+        "pace",
+        "expected_completion_on",
+        "federal_aid_record"
+      ],
+      "from": [
+        "STORY-004"
+      ],
+      "release": "r2"
+    },
+    "canvas-sync": {
+      "type": "list",
+      "title": "Canvas sync",
+      "subtitle": "Every course start and whether Canvas has it yet. Canvas is simulated in this demo.",
+      "entity": "enrollment",
+      "filter": "canvas_sync",
+      "columns": [
+        "course_id",
+        "status",
+        "canvas_sync"
+      ],
+      "from": [
+        "STORY-001"
+      ],
+      "release": "r0"
+    },
+    "grades": {
+      "type": "list",
+      "title": "Grades",
+      "subtitle": "Grades instructors entered, whether Canvas has them, and which raised a performance alert.",
+      "entity": "grade",
+      "filter": "lms_sync",
+      "columns": [
+        "entered_by",
+        "lms_sync",
+        "alert_raised"
+      ],
+      "from": [
+        "STORY-013"
+      ],
+      "release": "r2"
+    },
+    "charges": {
+      "type": "list",
+      "title": "Tuition charges",
+      "subtitle": "Each start is priced at the rate in effect on its start date.",
+      "entity": "charge",
+      "filter": "status",
+      "columns": [
+        "amount",
+        "rate_effective_on",
+        "status"
+      ],
+      "from": [
+        "STORY-006"
+      ],
+      "release": "r2"
+    },
+    "payment-plans": {
+      "type": "list",
+      "title": "Payment plans",
+      "entity": "payment_plan",
+      "filter": "status",
+      "columns": [
+        "student_id",
+        "balance",
+        "status"
+      ],
+      "from": [
+        "STORY-006"
+      ],
+      "release": "r2"
+    },
+    "messages": {
+      "type": "list",
+      "title": "Messages",
+      "subtitle": "What went to students, and on which channel.",
+      "entity": "message",
+      "filter": "channel",
+      "columns": [
+        "recipient_id",
+        "channel",
+        "sent_at"
+      ],
+      "from": [
+        "STORY-008"
+      ],
+      "release": "r2"
+    },
+    "vehicles": {
+      "type": "list",
+      "title": "Vehicles and insurance",
+      "subtitle": "A vehicle stays out of service until the CAL policy is confirmed to cover it.",
+      "entity": "vehicle_coverage",
+      "filter": "covered",
+      "columns": [
+        "covered",
+        "in_service",
+        "verified_on",
+        "policy_expires_on"
+      ],
+      "from": [
+        "STORY-012"
+      ],
+      "release": "r2"
+    },
+    "incidents": {
+      "type": "list",
+      "title": "Data incidents",
+      "subtitle": "Reported to the State within 24 hours of detection, under the GDPA.",
+      "entity": "data_incident",
+      "filter": "status",
+      "columns": [
+        "kind",
+        "status",
+        "report_due_at",
+        "reported_at"
+      ],
+      "from": [
+        "STORY-002"
+      ],
+      "release": "r0"
+    },
+    "staff-accounts": {
+      "type": "list",
+      "title": "Staff accounts",
+      "subtitle": "Single sign-on through SAML 2.0, with MFA for everyone. The SSO identifier is never displayed.",
+      "entity": "user_account",
+      "filter": "role",
+      "columns": [
+        "role",
+        "email",
+        "mfa_enrolled",
+        "sso_subject"
+      ],
+      "from": [
+        "STORY-014"
+      ],
+      "release": "r2"
+    },
+    "programs": {
+      "type": "list",
+      "title": "Programs",
+      "entity": "program",
+      "columns": []
+    },
+    "courses": {
+      "type": "list",
+      "title": "Courses",
+      "entity": "course",
+      "filter": "program_id",
+      "columns": [
+        "program_id",
+        "hours"
+      ],
+      "from": [
+        "STORY-003"
+      ],
+      "release": "r2"
+    },
+    "activity": {
+      "type": "feed",
+      "title": "Activity log",
+      "subtitle": "Every sensitive action: who did it, when, and where the data stayed. Kept for State audits.",
+      "entity": "audit_event",
+      "time": "at",
+      "actor": "actor_id",
+      "kind": "actor_kind",
+      "text": "action",
+      "from": [
+        "STORY-011"
+      ],
+      "release": "r0"
+    },
+    "who-does-what": {
+      "type": "roster",
+      "title": "Who does what",
+      "subtitle": "The agent team is not scoped yet: the plan names no agents. Until it does, this shows the team that owns each story. The services that act in the timeline are the SIS itself, not agents."
+    },
+    "rules": {
+      "type": "rules",
+      "title": "Rules"
+    }
+  },
+  "entities": {
+    "enrollment": {
+      "label": "Course start",
+      "plural": "Course starts",
+      "table": "enrollment",
+      "title": "{student_id} · {course_id}",
+      "status": "status",
+      "columns": [
+        "status",
+        "start_on",
+        "expected_end_on",
+        "canvas_sync"
+      ],
+      "fields": [
+        {
+          "key": "student_id",
+          "label": "Student",
+          "type": "ref",
+          "ref": "student"
+        },
+        {
+          "key": "course_id",
+          "label": "Course",
+          "type": "ref",
+          "ref": "course"
+        },
+        {
+          "key": "status",
+          "label": "Where it is",
+          "type": "enum",
+          "values": [
+            "requested",
+            "awaiting_approval",
+            "scheduled",
+            "active",
+            "completed",
+            "withdrawn"
+          ],
+          "labels": {
+            "requested": "Requested",
+            "awaiting_approval": "Waiting on Marisol",
+            "scheduled": "Scheduled",
+            "active": "In the course",
+            "completed": "Completed",
+            "withdrawn": "Withdrawn"
+          },
+          "tones": {
+            "awaiting_approval": "strong",
+            "completed": "ok",
+            "withdrawn": "attention"
+          }
+        },
+        {
+          "key": "start_on",
+          "label": "Starts",
+          "type": "date"
+        },
+        {
+          "key": "expected_end_on",
+          "label": "Expected to end",
+          "type": "date"
+        },
+        {
+          "key": "canvas_sync",
+          "label": "In Canvas",
+          "type": "enum",
+          "values": [
+            "not_sent",
+            "pending",
+            "synced",
+            "failed"
+          ],
+          "labels": {
+            "not_sent": "Not sent yet",
+            "pending": "Sending",
+            "synced": "In Canvas",
+            "failed": "Failed"
+          },
+          "tones": {
+            "synced": "ok",
+            "failed": "attention"
+          }
+        },
+        {
+          "key": "approval_reason",
+          "label": "Why it needs a person",
+          "type": "text",
+          "empty": "No approval needed"
+        }
+      ],
+      "rows": [
+        {
+          "id": "e101",
+          "student_id": "s101",
+          "course_id": "c101",
+          "status": "awaiting_approval",
+          "start_on": "Dec 10",
+          "expected_end_on": "Dec 31",
+          "canvas_sync": "not_sent",
+          "approval_reason": "First course after admission. The registrar confirms the start date and the program before tuition is posted."
+        },
+        {
+          "id": "e102",
+          "student_id": "s105",
+          "course_id": "c104",
+          "status": "awaiting_approval",
+          "start_on": "Dec 14",
+          "expected_end_on": "Dec 23",
+          "canvas_sync": "not_sent",
+          "approval_reason": "Returning after a withdrawal on Nov 9. The registrar confirms the return before tuition is posted."
+        },
+        {
+          "id": "e103",
+          "student_id": "s102",
+          "course_id": "c103",
+          "status": "active",
+          "start_on": "Nov 16",
+          "expected_end_on": "Dec 18",
+          "canvas_sync": "synced",
+          "approval_reason": null
+        },
+        {
+          "id": "e104",
+          "student_id": "s103",
+          "course_id": "c105",
+          "status": "active",
+          "start_on": "Nov 23",
+          "expected_end_on": "Dec 29",
+          "canvas_sync": "synced",
+          "approval_reason": null
+        },
+        {
+          "id": "e105",
+          "student_id": "s106",
+          "course_id": "c106",
+          "status": "scheduled",
+          "start_on": "Dec 11",
+          "expected_end_on": "Dec 30",
+          "canvas_sync": "pending",
+          "approval_reason": null
+        },
+        {
+          "id": "e106",
+          "student_id": "s104",
+          "course_id": "c102",
+          "status": "completed",
+          "start_on": "Nov 2",
+          "expected_end_on": "Dec 8",
+          "canvas_sync": "synced",
+          "approval_reason": null
+        },
+        {
+          "id": "e107",
+          "student_id": "s104",
+          "course_id": "c101",
+          "status": "requested",
+          "start_on": "Dec 15",
+          "expected_end_on": "Dec 31",
+          "canvas_sync": "not_sent",
+          "approval_reason": null
+        },
+        {
+          "id": "e108",
+          "student_id": "s105",
+          "course_id": "c103",
+          "status": "withdrawn",
+          "start_on": "Nov 2",
+          "expected_end_on": "Nov 9",
+          "canvas_sync": "synced",
+          "approval_reason": null
+        }
+      ],
+      "derived_from": [
+        "REQ-068",
+        "REQ-149",
+        "REQ-164"
+      ]
+    },
+    "program": {
+      "label": "Program",
+      "plural": "Programs",
+      "table": "program",
+      "title": "name",
+      "columns": [],
+      "fields": [
+        {
+          "key": "name",
+          "label": "Program",
+          "type": "text"
+        }
+      ],
+      "rows": [
+        {
+          "id": "p101",
+          "name": "Medical Assistant"
+        },
+        {
+          "id": "p102",
+          "name": "Welding Technology"
+        },
+        {
+          "id": "p103",
+          "name": "Information Technology"
+        }
+      ],
+      "derived_from": [
+        "REQ-065",
+        "REQ-155"
+      ]
+    },
+    "course": {
+      "label": "Course",
+      "plural": "Courses",
+      "table": "course",
+      "title": "title",
+      "columns": [
+        "program_id",
+        "hours"
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "label": "Course",
+          "type": "text"
+        },
+        {
+          "key": "program_id",
+          "label": "Program",
+          "type": "ref",
+          "ref": "program"
+        },
+        {
+          "key": "hours",
+          "label": "Clock hours",
+          "type": "number",
+          "unit": "hours"
+        }
+      ],
+      "rows": [
+        {
+          "id": "c101",
+          "title": "Clinical Procedures",
+          "program_id": "p101",
+          "hours": 120
+        },
+        {
+          "id": "c102",
+          "title": "Medical Office Administration",
+          "program_id": "p101",
+          "hours": 90
+        },
+        {
+          "id": "c103",
+          "title": "SMAW Fundamentals",
+          "program_id": "p102",
+          "hours": 150
+        },
+        {
+          "id": "c104",
+          "title": "Blueprint Reading",
+          "program_id": "p102",
+          "hours": 45
+        },
+        {
+          "id": "c105",
+          "title": "Networking Essentials",
+          "program_id": "p103",
+          "hours": 100
+        },
+        {
+          "id": "c106",
+          "title": "CompTIA A+ Prep",
+          "program_id": "p103",
+          "hours": 130
+        }
+      ],
+      "derived_from": [
+        "REQ-068",
+        "REQ-164"
+      ]
+    },
+    "student": {
+      "label": "Student",
+      "plural": "Students",
+      "table": "student",
+      "title": "legal_name",
+      "columns": [
+        "program_id",
+        "pace",
+        "expected_completion_on",
+        "federal_aid_record"
+      ],
+      "fields": [
+        {
+          "key": "legal_name",
+          "label": "Student",
+          "type": "text"
+        },
+        {
+          "key": "program_id",
+          "label": "Program",
+          "type": "ref",
+          "ref": "program"
+        },
+        {
+          "key": "pace",
+          "label": "Pace",
+          "type": "enum",
+          "values": [
+            "standard",
+            "accelerated",
+            "extended"
+          ],
+          "labels": {
+            "standard": "Standard",
+            "accelerated": "Accelerated",
+            "extended": "Extended"
+          },
+          "tones": {}
+        },
+        {
+          "key": "expected_completion_on",
+          "label": "Expected to finish",
+          "type": "text"
+        },
+        {
+          "key": "federal_aid_record",
+          "label": "Federal aid record",
+          "type": "private",
+          "shown_as": "Federal Data. Never shown."
+        }
+      ],
+      "rows": [
+        {
+          "id": "s101",
+          "legal_name": "Kai Nakamura",
+          "program_id": "p101",
+          "pace": "standard",
+          "expected_completion_on": "Jun 2027"
+        },
+        {
+          "id": "s102",
+          "legal_name": "Rosa Delgado",
+          "program_id": "p102",
+          "pace": "accelerated",
+          "expected_completion_on": "Apr 2027"
+        },
+        {
+          "id": "s103",
+          "legal_name": "Tyler Brennan",
+          "program_id": "p103",
+          "pace": "extended",
+          "expected_completion_on": "Oct 2027"
+        },
+        {
+          "id": "s104",
+          "legal_name": "Amara Okoye",
+          "program_id": "p101",
+          "pace": "standard",
+          "expected_completion_on": "Mar 2027"
+        },
+        {
+          "id": "s105",
+          "legal_name": "Logan Pierce",
+          "program_id": "p102",
+          "pace": "standard",
+          "expected_completion_on": "Aug 2027"
+        },
+        {
+          "id": "s106",
+          "legal_name": "Hana Yoshida",
+          "program_id": "p103",
+          "pace": "accelerated",
+          "expected_completion_on": "May 2027"
+        }
+      ],
+      "derived_from": [
+        "REQ-149",
+        "REQ-164"
+      ]
+    },
+    "student_application": {
+      "label": "Application",
+      "plural": "Applications",
+      "table": "student_application",
+      "title": "applicant_name",
+      "status": "status",
+      "columns": [
+        "program_id",
+        "status",
+        "submitted_at",
+        "decided_at"
+      ],
+      "fields": [
+        {
+          "key": "applicant_name",
+          "label": "Applicant",
+          "type": "text"
+        },
+        {
+          "key": "program_id",
+          "label": "Program",
+          "type": "ref",
+          "ref": "program"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "enum",
+          "values": [
+            "submitted",
+            "documents_missing",
+            "in_review",
+            "accepted",
+            "declined"
+          ],
+          "labels": {
+            "submitted": "Just in",
+            "documents_missing": "Documents missing",
+            "in_review": "In review",
+            "accepted": "Accepted",
+            "declined": "Declined"
+          },
+          "tones": {
+            "documents_missing": "attention",
+            "accepted": "ok",
+            "declined": "attention"
+          }
+        },
+        {
+          "key": "submitted_at",
+          "label": "Submitted",
+          "type": "datetime"
+        },
+        {
+          "key": "decided_at",
+          "label": "Decided",
+          "type": "datetime",
+          "empty": "Not yet"
+        }
+      ],
+      "rows": [
+        {
+          "id": "a101",
+          "applicant_name": "Kai Nakamura",
+          "program_id": "p101",
+          "status": "accepted",
+          "submitted_at": "Dec 3, 9:12 AM",
+          "decided_at": "Dec 7, 2:10 PM"
+        },
+        {
+          "id": "a102",
+          "applicant_name": "Brooke Sandoval",
+          "program_id": "p103",
+          "status": "in_review",
+          "submitted_at": "Dec 8, 4:45 PM",
+          "decided_at": null
+        },
+        {
+          "id": "a103",
+          "applicant_name": "Mateo Ruiz",
+          "program_id": "p102",
+          "status": "documents_missing",
+          "submitted_at": "Dec 8, 11:20 AM",
+          "decided_at": null
+        },
+        {
+          "id": "a104",
+          "applicant_name": "Ivy Calder",
+          "program_id": "p101",
+          "status": "submitted",
+          "submitted_at": "Dec 9, 7:58 AM",
+          "decided_at": null
+        },
+        {
+          "id": "a105",
+          "applicant_name": "Wes Tanner",
+          "program_id": "p103",
+          "status": "declined",
+          "submitted_at": "Dec 1, 3:30 PM",
+          "decided_at": "Dec 4, 10:05 AM"
+        }
+      ],
+      "derived_from": [
+        "REQ-065",
+        "REQ-155"
+      ]
+    },
+    "grade": {
+      "label": "Grade",
+      "plural": "Grades",
+      "table": "grade",
+      "title": "{enrollment_id} · {value}",
+      "status": "lms_sync",
+      "columns": [
+        "entered_by",
+        "lms_sync",
+        "alert_raised"
+      ],
+      "fields": [
+        {
+          "key": "enrollment_id",
+          "label": "Course start",
+          "type": "ref",
+          "ref": "enrollment"
+        },
+        {
+          "key": "value",
+          "label": "Grade",
+          "type": "text"
+        },
+        {
+          "key": "entered_by",
+          "label": "Entered by",
+          "type": "ref",
+          "ref": "user_account"
+        },
+        {
+          "key": "lms_sync",
+          "label": "In Canvas",
+          "type": "enum",
+          "values": [
+            "pending",
+            "synced",
+            "failed"
+          ],
+          "labels": {
+            "pending": "Sending",
+            "synced": "In Canvas",
+            "failed": "Failed"
+          },
+          "tones": {
+            "synced": "ok",
+            "failed": "attention"
+          }
+        },
+        {
+          "key": "alert_raised",
+          "label": "Performance alert",
+          "type": "bool"
+        }
+      ],
+      "rows": [
+        {
+          "id": "g101",
+          "enrollment_id": "e106",
+          "value": "Final: A-",
+          "entered_by": "u105",
+          "lms_sync": "synced",
+          "alert_raised": false
+        },
+        {
+          "id": "g102",
+          "enrollment_id": "e103",
+          "value": "Unit 4: 92%",
+          "entered_by": "u103",
+          "lms_sync": "synced",
+          "alert_raised": false
+        },
+        {
+          "id": "g103",
+          "enrollment_id": "e104",
+          "value": "Unit 2: 64%",
+          "entered_by": "u104",
+          "lms_sync": "synced",
+          "alert_raised": true
+        },
+        {
+          "id": "g104",
+          "enrollment_id": "e103",
+          "value": "Unit 5: 88%",
+          "entered_by": "u103",
+          "lms_sync": "pending",
+          "alert_raised": false
+        },
+        {
+          "id": "g105",
+          "enrollment_id": "e104",
+          "value": "Unit 1: 81%",
+          "entered_by": "u104",
+          "lms_sync": "synced",
+          "alert_raised": false
+        }
+      ],
+      "derived_from": [
+        "REQ-154"
+      ]
+    },
+    "charge": {
+      "label": "Tuition charge",
+      "plural": "Tuition charges",
+      "table": "charge",
+      "title": "{enrollment_id}",
+      "status": "status",
+      "columns": [
+        "amount",
+        "rate_effective_on",
+        "status"
+      ],
+      "fields": [
+        {
+          "key": "enrollment_id",
+          "label": "Course start",
+          "type": "ref",
+          "ref": "enrollment"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "money",
+          "currency": "USD"
+        },
+        {
+          "key": "rate_effective_on",
+          "label": "Priced at the rate for",
+          "type": "date"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "enum",
+          "values": [
+            "held",
+            "posted",
+            "paid",
+            "void"
+          ],
+          "labels": {
+            "held": "Held for approval",
+            "posted": "Posted",
+            "paid": "Paid",
+            "void": "Void"
+          },
+          "tones": {
+            "held": "attention",
+            "paid": "ok"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "id": "ch101",
+          "enrollment_id": "e101",
+          "amount": 1560,
+          "rate_effective_on": "Dec 10",
+          "status": "held"
+        },
+        {
+          "id": "ch102",
+          "enrollment_id": "e102",
+          "amount": 585,
+          "rate_effective_on": "Dec 14",
+          "status": "held"
+        },
+        {
+          "id": "ch103",
+          "enrollment_id": "e103",
+          "amount": 1950,
+          "rate_effective_on": "Nov 16",
+          "status": "paid"
+        },
+        {
+          "id": "ch104",
+          "enrollment_id": "e104",
+          "amount": 1300,
+          "rate_effective_on": "Nov 23",
+          "status": "posted"
+        },
+        {
+          "id": "ch105",
+          "enrollment_id": "e105",
+          "amount": 1690,
+          "rate_effective_on": "Dec 11",
+          "status": "posted"
+        },
+        {
+          "id": "ch106",
+          "enrollment_id": "e106",
+          "amount": 1170,
+          "rate_effective_on": "Nov 2",
+          "status": "paid"
+        },
+        {
+          "id": "ch107",
+          "enrollment_id": "e108",
+          "amount": 1950,
+          "rate_effective_on": "Nov 2",
+          "status": "void"
+        }
+      ],
+      "derived_from": [
+        "REQ-153"
+      ]
+    },
+    "payment_plan": {
+      "label": "Payment plan",
+      "plural": "Payment plans",
+      "table": "payment_plan",
+      "title": "{student_id}",
+      "status": "status",
+      "columns": [
+        "balance",
+        "status"
+      ],
+      "fields": [
+        {
+          "key": "student_id",
+          "label": "Student",
+          "type": "ref",
+          "ref": "student"
+        },
+        {
+          "key": "balance",
+          "label": "Balance",
+          "type": "money",
+          "currency": "USD"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "enum",
+          "values": [
+            "offered",
+            "active",
+            "paid"
+          ],
+          "labels": {
+            "offered": "Offered",
+            "active": "Active",
+            "paid": "Paid off"
+          },
+          "tones": {
+            "paid": "ok"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "id": "pp101",
+          "student_id": "s101",
+          "balance": 1560,
+          "status": "offered"
+        },
+        {
+          "id": "pp102",
+          "student_id": "s103",
+          "balance": 650,
+          "status": "active"
+        },
+        {
+          "id": "pp103",
+          "student_id": "s102",
+          "balance": 0,
+          "status": "paid"
+        }
+      ],
+      "derived_from": [
+        "REQ-153"
+      ]
+    },
+    "message": {
+      "label": "Message",
+      "plural": "Messages",
+      "table": "message",
+      "title": "subject",
+      "status": "channel",
+      "columns": [
+        "recipient_id",
+        "channel",
+        "sent_at"
+      ],
+      "fields": [
+        {
+          "key": "subject",
+          "label": "Message",
+          "type": "text"
+        },
+        {
+          "key": "recipient_id",
+          "label": "To",
+          "type": "ref",
+          "ref": "student"
+        },
+        {
+          "key": "channel",
+          "label": "Channel",
+          "type": "enum",
+          "values": [
+            "email",
+            "sms",
+            "notification"
+          ],
+          "labels": {
+            "email": "Email",
+            "sms": "Text",
+            "notification": "In-app"
+          },
+          "tones": {}
+        },
+        {
+          "key": "sent_at",
+          "label": "Sent",
+          "type": "datetime"
+        }
+      ],
+      "rows": [
+        {
+          "id": "m101",
+          "subject": "Your application to Medical Assistant was accepted",
+          "recipient_id": "s101",
+          "channel": "email",
+          "sent_at": "Dec 7, 2:11 PM"
+        },
+        {
+          "id": "m102",
+          "subject": "Your instructor flagged Unit 2. Book a check-in with your advisor.",
+          "recipient_id": "s103",
+          "channel": "sms",
+          "sent_at": "Dec 9, 8:05 AM"
+        },
+        {
+          "id": "m103",
+          "subject": "CompTIA A+ Prep starts Friday, Dec 11",
+          "recipient_id": "s106",
+          "channel": "notification",
+          "sent_at": "Dec 9, 9:30 AM"
+        },
+        {
+          "id": "m104",
+          "subject": "Payment received. Your SMAW balance is paid.",
+          "recipient_id": "s102",
+          "channel": "email",
+          "sent_at": "Dec 1, 10:00 AM"
+        }
+      ],
+      "derived_from": [
+        "REQ-156"
+      ]
+    },
+    "user_account": {
+      "label": "Staff account",
+      "plural": "Staff accounts",
+      "table": "user_account",
+      "title": "name",
+      "status": "role",
+      "columns": [
+        "role",
+        "email",
+        "mfa_enrolled",
+        "sso_subject"
+      ],
+      "fields": [
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text"
+        },
+        {
+          "key": "email",
+          "label": "Email",
+          "type": "text"
+        },
+        {
+          "key": "role",
+          "label": "Role",
+          "type": "enum",
+          "values": [
+            "registrar",
+            "advisor",
+            "instructor",
+            "financial_officer",
+            "security_officer",
+            "administrator",
+            "state_auditor"
+          ],
+          "labels": {
+            "registrar": "Registrar",
+            "advisor": "Advisor",
+            "instructor": "Instructor",
+            "financial_officer": "Financial officer",
+            "security_officer": "Security officer",
+            "administrator": "Administrator",
+            "state_auditor": "State auditor (read-only)"
+          },
+          "tones": {}
+        },
+        {
+          "key": "sso_subject",
+          "label": "SSO subject",
+          "type": "private",
+          "shown_as": "SAML identifier. Never shown."
+        },
+        {
+          "key": "mfa_enrolled",
+          "label": "MFA enrolled",
+          "type": "bool"
+        }
+      ],
+      "rows": [
+        {
+          "id": "u101",
+          "name": "Marisol Pratt",
+          "email": "marisol.pratt@example.com",
+          "role": "registrar",
+          "mfa_enrolled": true
+        },
+        {
+          "id": "u102",
+          "name": "Evan Holt",
+          "email": "evan.holt@example.com",
+          "role": "advisor",
+          "mfa_enrolled": true
+        },
+        {
+          "id": "u103",
+          "name": "Dale Whitaker",
+          "email": "dale.whitaker@example.com",
+          "role": "instructor",
+          "mfa_enrolled": true
+        },
+        {
+          "id": "u104",
+          "name": "Priya Raman",
+          "email": "priya.raman@example.com",
+          "role": "instructor",
+          "mfa_enrolled": true
+        },
+        {
+          "id": "u105",
+          "name": "Nora Bishop",
+          "email": "nora.bishop@example.com",
+          "role": "instructor",
+          "mfa_enrolled": true
+        },
+        {
+          "id": "u106",
+          "name": "Grace Lund",
+          "email": "grace.lund@example.com",
+          "role": "financial_officer",
+          "mfa_enrolled": true
+        },
+        {
+          "id": "u107",
+          "name": "Owen Marsh",
+          "email": "owen.marsh@example.com",
+          "role": "security_officer",
+          "mfa_enrolled": true
+        },
+        {
+          "id": "u108",
+          "name": "Jordan Ames",
+          "email": "jordan.ames@example.com",
+          "role": "state_auditor",
+          "mfa_enrolled": true
+        }
+      ],
+      "derived_from": [
+        "REQ-159"
+      ]
+    },
+    "audit_event": {
+      "label": "Activity",
+      "plural": "Activity",
+      "table": "audit_event",
+      "title": "{actor_id} · {at}",
+      "columns": [
+        "action",
+        "at",
+        "data_location"
+      ],
+      "fields": [
+        {
+          "key": "actor_id",
+          "label": "Who",
+          "type": "ref",
+          "ref": "user_account"
+        },
+        {
+          "key": "action",
+          "label": "What happened",
+          "type": "text"
+        },
+        {
+          "key": "at",
+          "label": "When",
+          "type": "datetime"
+        },
+        {
+          "key": "data_location",
+          "label": "Data stayed in",
+          "type": "text"
+        },
+        {
+          "key": "actor_kind",
+          "label": "Done by",
+          "type": "who"
+        }
+      ],
+      "rows": [
+        {
+          "id": "ae110",
+          "actor_id": "u101",
+          "action": "Opened Kai Nakamura's request to start Clinical Procedures on Dec 10",
+          "at": "Dec 9, 10:02 AM",
+          "data_location": "United States (Utah)",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae109",
+          "actor_id": "u103",
+          "action": "Entered Rosa Delgado's Unit 5 grade (88%)",
+          "at": "Dec 9, 9:41 AM",
+          "data_location": "United States (Utah)",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae108",
+          "actor_id": "u107",
+          "action": "Filed the GDPA report for the Dec 8 unauthorized access attempt, 17 hours after detection",
+          "at": "Dec 9, 9:05 AM",
+          "data_location": "United States (Utah)",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae107",
+          "actor_id": "u102",
+          "action": "Texted Tyler Brennan to book a check-in after his performance alert",
+          "at": "Dec 9, 8:05 AM",
+          "data_location": "United States (Utah)",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae106",
+          "actor_id": "u104",
+          "action": "Entered Tyler Brennan's Unit 2 grade (64%). A performance alert went to his advisor.",
+          "at": "Dec 9, 8:02 AM",
+          "data_location": "United States (Utah)",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae105",
+          "actor_id": "u108",
+          "action": "Ran a read-only export of enrollment changes, Nov 1 to Dec 8, for the State of Utah review",
+          "at": "Dec 8, 4:31 PM",
+          "data_location": "United States (Utah)",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae104",
+          "actor_id": "u107",
+          "action": "Confirmed an unauthorized access attempt on a locked staff account and opened an incident",
+          "at": "Dec 8, 4:20 PM",
+          "data_location": "United States (Utah)",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae103",
+          "actor_id": "u105",
+          "action": "Entered Amara Okoye's final grade in Medical Office Administration (A-)",
+          "at": "Dec 8, 3:05 PM",
+          "data_location": "United States (Utah)",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae102",
+          "actor_id": "u106",
+          "action": "Posted tuition for Hana Yoshida's Dec 11 start at the Dec 11 rate",
+          "at": "Dec 8, 2:40 PM",
+          "data_location": "United States (Utah)",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae101",
+          "actor_id": "u106",
+          "action": "Sign-in refused: the MFA step was not completed",
+          "at": "Dec 8, 7:52 AM",
+          "data_location": "United States (Utah)",
+          "actor_kind": "human"
+        }
+      ],
+      "derived_from": [
+        "REQ-011",
+        "REQ-027",
+        "REQ-025"
+      ]
+    },
+    "data_incident": {
+      "label": "Data incident",
+      "plural": "Data incidents",
+      "table": "data_incident",
+      "title": "Detected {detected_at}",
+      "status": "status",
+      "columns": [
+        "kind",
+        "status",
+        "report_due_at",
+        "reported_at"
+      ],
+      "window": {
+        "from": "detected_at",
+        "to": "report_due_at",
+        "label": "GDPA report due"
+      },
+      "fields": [
+        {
+          "key": "kind",
+          "label": "What happened",
+          "type": "enum",
+          "values": [
+            "unauthorized_access",
+            "disclosure",
+            "loss_of_access",
+            "destruction"
+          ],
+          "labels": {
+            "unauthorized_access": "Unauthorized access attempt",
+            "disclosure": "Disclosure",
+            "loss_of_access": "Loss of access",
+            "destruction": "Destruction"
+          },
+          "tones": {}
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "enum",
+          "values": [
+            "open",
+            "reported",
+            "closed"
+          ],
+          "labels": {
+            "open": "Open, not reported",
+            "reported": "Reported to the State",
+            "closed": "Closed"
+          },
+          "tones": {
+            "open": "attention",
+            "closed": "ok"
+          }
+        },
+        {
+          "key": "detected_at",
+          "label": "Detected",
+          "type": "datetime"
+        },
+        {
+          "key": "report_due_at",
+          "label": "Report due",
+          "type": "datetime"
+        },
+        {
+          "key": "reported_at",
+          "label": "Reported",
+          "type": "datetime",
+          "empty": "Not yet"
+        }
+      ],
+      "rows": [
+        {
+          "id": "di101",
+          "kind": "unauthorized_access",
+          "status": "reported",
+          "detected_at": "Dec 8, 4:12 PM",
+          "report_due_at": "Dec 9, 4:12 PM",
+          "reported_at": "Dec 9, 9:05 AM"
+        },
+        {
+          "id": "di102",
+          "kind": "loss_of_access",
+          "status": "closed",
+          "detected_at": "Nov 30, 6:40 AM",
+          "report_due_at": "Dec 1, 6:40 AM",
+          "reported_at": "Nov 30, 1:15 PM"
+        }
+      ],
+      "derived_from": [
+        "REQ-005"
+      ]
+    },
+    "vehicle_coverage": {
+      "label": "Vehicle",
+      "plural": "Vehicles",
+      "table": "vehicle_coverage",
+      "title": "vehicle",
+      "columns": [
+        "covered",
+        "in_service",
+        "verified_on",
+        "policy_expires_on"
+      ],
+      "fields": [
+        {
+          "key": "vehicle",
+          "label": "Vehicle",
+          "type": "text"
+        },
+        {
+          "key": "covered",
+          "label": "Covered by the CAL policy",
+          "type": "bool"
+        },
+        {
+          "key": "in_service",
+          "label": "In service",
+          "type": "bool"
+        },
+        {
+          "key": "verified_on",
+          "label": "Verified",
+          "type": "date"
+        },
+        {
+          "key": "policy_expires_on",
+          "label": "Policy expires",
+          "type": "date",
+          "empty": "No CAL policy"
+        }
+      ],
+      "rows": [
+        {
+          "id": "v101",
+          "vehicle": "Welding program truck T-2",
+          "covered": true,
+          "in_service": true,
+          "verified_on": "Dec 1",
+          "policy_expires_on": "Dec 31"
+        },
+        {
+          "id": "v102",
+          "vehicle": "Campus shuttle van V-1",
+          "covered": true,
+          "in_service": true,
+          "verified_on": "Dec 1",
+          "policy_expires_on": "Dec 31"
+        },
+        {
+          "id": "v103",
+          "vehicle": "Donated training van V-3",
+          "covered": false,
+          "in_service": false,
+          "verified_on": "Dec 9",
+          "policy_expires_on": null
+        }
+      ],
+      "derived_from": [
+        "REQ-046"
+      ]
+    }
+  },
+  "agents": [],
+  "people": [
+    {
+      "role": "Registrar (Course Management Team)",
+      "decides": [
+        "STORY-003: approves every first start and every return after a withdrawal",
+        "Accepts or declines applications"
+      ],
+      "screen": "approvals"
+    },
+    {
+      "role": "Enrollment Team",
+      "decides": [
+        "STORY-004: the enrollment portal students use to ask for a start"
+      ],
+      "screen": "board"
+    },
+    {
+      "role": "Admissions Team",
+      "decides": [
+        "STORY-005: the online application and its documents"
+      ],
+      "screen": "applications"
+    },
+    {
+      "role": "Financial officer (Financial Team)",
+      "decides": [
+        "STORY-006: posts tuition at the start-date rate and offers payment plans"
+      ],
+      "screen": "charges"
+    },
+    {
+      "role": "Advisor (Communications Team)",
+      "decides": [
+        "STORY-008: what a student hears after an alert, and on which channel"
+      ],
+      "screen": "messages"
+    },
+    {
+      "role": "Instructor (Academic Team)",
+      "decides": [
+        "STORY-013: enters grades; the SIS sends them to Canvas"
+      ],
+      "screen": "grades"
+    },
+    {
+      "role": "Integration Team",
+      "decides": [
+        "STORY-001: the Canvas connection and its retries"
+      ],
+      "screen": "canvas-sync"
+    },
+    {
+      "role": "Security officer (Security Team)",
+      "decides": [
+        "STORY-002: confirms an incident and files the GDPA report"
+      ],
+      "screen": "incidents"
+    },
+    {
+      "role": "Compliance Team",
+      "decides": [
+        "STORY-011: opens read-only audit access for the State and keeps data in the United States"
+      ],
+      "screen": "activity"
+    },
+    {
+      "role": "IT Security Team",
+      "decides": [
+        "STORY-014: SSO through SAML 2.0 and MFA for every account"
+      ],
+      "screen": "staff-accounts"
+    },
+    {
+      "role": "Fleet manager (Fleet Management Team)",
+      "decides": [
+        "STORY-012: keeps a vehicle out of service until the CAL policy covers it"
+      ],
+      "screen": "vehicles"
+    },
+    {
+      "role": "UI/UX Team",
+      "decides": [
+        "STORY-007: accessibility to WCAG 2.1 AA"
+      ]
+    },
+    {
+      "role": "Support Team",
+      "decides": [
+        "STORY-009: support and training"
+      ]
+    },
+    {
+      "role": "Analytics Team",
+      "decides": [
+        "STORY-010: reports and analytics"
+      ]
+    },
+    {
+      "role": "Project Management Team",
+      "decides": [
+        "STORY-015: configuration, data migration and deployment"
+      ]
+    },
+    {
+      "role": "Quality Assurance Team",
+      "decides": [
+        "STORY-016: demonstrating the College's expected outcomes in trial testing"
+      ]
+    },
+    {
+      "role": "Project Coordination Team",
+      "decides": [
+        "STORY-017: the outline from kick-off to go-live"
+      ]
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "REQ-005",
+      "statement": "The system must report unauthorized access, acquisition, disclosure, loss of access, or destruction of data in compliance with the GDPA.",
+      "shown_as": "Data incidents: the Dec 8, 4:12 PM access attempt was reported to the State at 9:05 AM on Dec 9, inside its 24-hour window, and the older loss-of-access incident was reported the same day."
+    },
+    {
+      "id": "REQ-011",
+      "statement": "The system must allow the State of Utah or designated third parties to perform assessments, audits, and reviews.",
+      "shown_as": "Staff accounts and Activity log: a State auditor holds a read-only account, and the log shows the export the State ran on Dec 8."
+    },
+    {
+      "id": "REQ-025",
+      "statement": "The system must prohibit transferring, storing, or accessing Non-Public and/or State Data outside the United States without explicit authorization.",
+      "shown_as": "Activity log: every line records where its data stayed, and every one is in the United States."
+    },
+    {
+      "id": "REQ-027",
+      "statement": "The system must treat Federal Data as confidential and not divulge it except as necessary for contract performance.",
+      "shown_as": "Students: the Federal aid record shows a lock on every student and holds no value anywhere in this demo."
+    },
+    {
+      "id": "REQ-112",
+      "statement": "The system must incorporate legal compliance features to ensure indemnification of Tooele Technical College.",
+      "shown_as": "Activity log: every sensitive action names the person accountable for it and when it happened, which is the record the College relies on."
+    },
+    {
+      "id": "REQ-146",
+      "statement": "The system must meet Title II accessibility standards, WCAG 2.1 Level AA, and provide a SOC 2 Type II report annually.",
+      "shown_as": "Every screen: status is always written as words in a pill, never as colour alone. Full WCAG 2.1 AA and the SOC 2 Type II report are proven on the real build, not by sample data."
+    },
+    {
+      "id": "REQ-159",
+      "statement": "The system must support SSO and MFA security technologies based on SAML2.0.",
+      "shown_as": "Staff accounts: every account is enrolled in MFA and its SSO identifier is never shown; the Activity log shows a sign-in refused because the MFA step was not completed."
+    },
+    {
+      "id": "REQ-165",
+      "statement": "The system must demonstrate the College's expected outcomes during trial testing.",
+      "shown_as": "Not shown with sample values: trial-testing outcomes are measured with the College before go-live (STORY-016), and the demo claims no outcome it has not measured."
+    }
+  ],
+  "systems": [
+    "API",
+    "Canvas"
+  ],
+  "coverage": [
+    {
+      "story": "STORY-001",
+      "title": "Integrate SIS with Canvas LMS",
+      "screen": "canvas-sync",
+      "label": "Canvas sync"
+    },
+    {
+      "story": "STORY-002",
+      "title": "Implement GDPA Compliance Framework",
+      "screen": "incidents",
+      "label": "Data incidents"
+    },
+    {
+      "story": "STORY-003",
+      "title": "Develop Dynamic Course Scheduling",
+      "screen": "board",
+      "label": "Where every course start is"
+    },
+    {
+      "story": "STORY-004",
+      "title": "Implement Student Enrollment Features",
+      "screen": "approvals",
+      "label": "Waiting on you"
+    },
+    {
+      "story": "STORY-005",
+      "title": "Build Online Admissions Portal",
+      "screen": "applications",
+      "label": "Applications"
+    },
+    {
+      "story": "STORY-006",
+      "title": "Implement Financial Management Features",
+      "screen": "charges",
+      "label": "Tuition charges"
+    },
+    {
+      "story": "STORY-007",
+      "title": "Enhance User Interface for Accessibility",
+      "screen": null,
+      "note": "Not a screen of its own: accessibility is a property of every screen. WCAG 2.1 AA is proven by auditing the real build, not by sample data."
+    },
+    {
+      "story": "STORY-008",
+      "title": "Implement Multi-Channel Communication Features",
+      "screen": "messages",
+      "label": "Messages"
+    },
+    {
+      "story": "STORY-009",
+      "title": "Provide Technical Support and Training Resources",
+      "screen": null,
+      "note": "Not shown: support and training are services, and the data model has no table for them yet."
+    },
+    {
+      "story": "STORY-010",
+      "title": "Develop Reporting and Analytics Features",
+      "screen": null,
+      "note": "Not shown: a report drawn from sample rows would be a made-up figure dressed as analysis. Reports are built over the real data."
+    },
+    {
+      "story": "STORY-011",
+      "title": "Establish Trust Spine and Compliance Audit",
+      "screen": "activity",
+      "label": "Activity log"
+    },
+    {
+      "story": "STORY-012",
+      "title": "Manage Insurance Requirements for Vehicle Coverage",
+      "screen": "vehicles",
+      "label": "Vehicles and insurance"
+    },
+    {
+      "story": "STORY-013",
+      "title": "Support Grade Entry and Synchronization with LMS",
+      "screen": "grades",
+      "label": "Grades"
+    },
+    {
+      "story": "STORY-014",
+      "title": "Implement SSO and MFA Security Technologies",
+      "screen": "staff-accounts",
+      "label": "Staff accounts"
+    },
+    {
+      "story": "STORY-015",
+      "title": "Provide Implementation Services and Support",
+      "screen": null,
+      "note": "Not shown: configuration, data migration and deployment are delivery work, not something a registrar opens."
+    },
+    {
+      "story": "STORY-016",
+      "title": "Demonstrate College's Expected Outcomes During Trial Testing",
+      "screen": null,
+      "note": "Not shown: trial-testing outcomes are measured with the College before go-live. Sample data cannot demonstrate them."
+    },
+    {
+      "story": "STORY-017",
+      "title": "Provide Project Outline from Kick-off to Go Live",
+      "screen": null,
+      "note": "Not shown: the kick-off to go-live outline is a project document, not a screen in the SIS."
+    }
+  ]
+}

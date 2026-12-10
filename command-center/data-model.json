@@ -1,11 +1,29 @@
 {
   "status": "proposed, not built",
   "note": "Student's proposed design, derived from the requirements. Review it before any table is created.",
-  "entities": [
+  "format": "Colaberry demo-kit data model: tables[], snake_case names, ref notes name the target table, enum notes list the values in the order the work moves.",
+  "tables": [
     {
-      "name": "Student",
+      "name": "student",
       "purpose": "A person enrolled at the college, with their pace and expected completion.",
+      "written_by": [
+        "Enrollment Team",
+        "Admissions Team"
+      ],
+      "read_by": [
+        "Academic Team",
+        "Financial Team",
+        "Analytics Team"
+      ],
+      "pos": [
+        0,
+        1
+      ],
       "requirements": [
+        "REQ-149",
+        "REQ-164"
+      ],
+      "derived_from": [
         "REQ-149",
         "REQ-164"
       ],
@@ -21,37 +39,44 @@
         },
         {
           "name": "program_id",
-          "type": "ref Program"
+          "type": "ref",
+          "note": "program"
         },
         {
           "name": "pace",
           "type": "enum",
-          "note": "flexible pacing"
+          "note": "standard, accelerated, extended"
         },
         {
           "name": "expected_completion_on",
           "type": "date",
           "note": "recalculated as courses finish"
+        },
+        {
+          "name": "federal_aid_record",
+          "type": "text",
+          "note": "RESTRICTED: Federal Data (REQ-027), never displayed"
         }
-      ],
-      "written_by": [
-        "Enrollment Team",
-        "Admissions Team"
-      ],
-      "read_by": [
-        "Academic Team",
-        "Financial Team",
-        "Analytics Team"
-      ],
-      "pos": [
-        0,
-        1
       ]
     },
     {
-      "name": "Application",
+      "name": "student_application",
       "purpose": "An online admissions application with uploaded documents.",
+      "written_by": [
+        "Admissions Team"
+      ],
+      "read_by": [
+        "Enrollment Team"
+      ],
+      "pos": [
+        3,
+        0
+      ],
       "requirements": [
+        "REQ-065",
+        "REQ-155"
+      ],
+      "derived_from": [
         "REQ-065",
         "REQ-155"
       ],
@@ -62,37 +87,53 @@
           "key": true
         },
         {
+          "name": "applicant_name",
+          "type": "text"
+        },
+        {
           "name": "program_id",
-          "type": "ref Program"
+          "type": "ref",
+          "note": "program"
         },
         {
           "name": "status",
-          "type": "enum"
+          "type": "enum",
+          "note": "submitted, documents_missing, in_review, accepted, declined"
         },
         {
           "name": "submitted_at",
           "type": "timestamp"
         },
         {
+          "name": "decided_at",
+          "type": "timestamp",
+          "note": "empty until a person decides"
+        },
+        {
           "name": "documents",
           "type": "list of file refs"
         }
-      ],
-      "written_by": [
-        "Admissions Team"
-      ],
-      "read_by": [
-        "Enrollment Team"
-      ],
-      "pos": [
-        3,
-        0
       ]
     },
     {
-      "name": "Program",
+      "name": "program",
       "purpose": "A programme of study and its admission requirements, which vary by program.",
+      "written_by": [
+        "Course Management Team"
+      ],
+      "read_by": [
+        "Admissions Team",
+        "Enrollment Team"
+      ],
+      "pos": [
+        2,
+        0
+      ],
       "requirements": [
+        "REQ-065",
+        "REQ-155"
+      ],
+      "derived_from": [
         "REQ-065",
         "REQ-155"
       ],
@@ -111,23 +152,27 @@
           "type": "list",
           "note": "dynamic per program"
         }
-      ],
+      ]
+    },
+    {
+      "name": "course",
+      "purpose": "A course in the open-entry, one-course-at-a-time model.",
       "written_by": [
         "Course Management Team"
       ],
       "read_by": [
-        "Admissions Team",
-        "Enrollment Team"
+        "Enrollment Team",
+        "Academic Team"
       ],
       "pos": [
-        2,
+        1,
         0
-      ]
-    },
-    {
-      "name": "Course",
-      "purpose": "A course in the open-entry, one-course-at-a-time model.",
+      ],
       "requirements": [
+        "REQ-068",
+        "REQ-164"
+      ],
+      "derived_from": [
         "REQ-068",
         "REQ-164"
       ],
@@ -139,7 +184,8 @@
         },
         {
           "name": "program_id",
-          "type": "ref Program"
+          "type": "ref",
+          "note": "program"
         },
         {
           "name": "title",
@@ -149,23 +195,29 @@
           "name": "hours",
           "type": "number"
         }
-      ],
-      "written_by": [
-        "Course Management Team"
-      ],
-      "read_by": [
-        "Enrollment Team",
-        "Academic Team"
-      ],
-      "pos": [
-        1,
-        0
       ]
     },
     {
-      "name": "Enrollment",
+      "name": "enrollment",
       "purpose": "A student taking one course, starting on any date (non-term).",
+      "written_by": [
+        "Enrollment Team"
+      ],
+      "read_by": [
+        "Academic Team",
+        "Financial Team",
+        "Integration Team"
+      ],
+      "pos": [
+        1,
+        1
+      ],
       "requirements": [
+        "REQ-068",
+        "REQ-149",
+        "REQ-164"
+      ],
+      "derived_from": [
         "REQ-068",
         "REQ-149",
         "REQ-164"
@@ -178,63 +230,44 @@
         },
         {
           "name": "student_id",
-          "type": "ref Student"
+          "type": "ref",
+          "note": "student"
         },
         {
           "name": "course_id",
-          "type": "ref Course"
-        },
-        {
-          "name": "start_on",
-          "type": "date"
+          "type": "ref",
+          "note": "course"
         },
         {
           "name": "status",
-          "type": "enum"
+          "type": "enum",
+          "note": "requested, awaiting_approval, scheduled, active, completed, withdrawn"
+        },
+        {
+          "name": "start_on",
+          "type": "date",
+          "note": "any day: open entry, non-term"
+        },
+        {
+          "name": "expected_end_on",
+          "type": "date",
+          "note": "from course hours and the student pace"
+        },
+        {
+          "name": "canvas_sync",
+          "type": "enum",
+          "note": "not_sent, pending, synced, failed"
+        },
+        {
+          "name": "approval_reason",
+          "type": "text",
+          "note": "why a person must approve this start; empty when none is needed"
         }
-      ],
-      "written_by": [
-        "Enrollment Team"
-      ],
-      "read_by": [
-        "Academic Team",
-        "Financial Team",
-        "Integration Team"
-      ],
-      "pos": [
-        1,
-        1
       ]
     },
     {
-      "name": "Grade",
+      "name": "grade",
       "purpose": "A grade entered for an enrollment, synchronised with the LMS, with performance alerts.",
-      "requirements": [
-        "REQ-154"
-      ],
-      "fields": [
-        {
-          "name": "grade_id",
-          "type": "id",
-          "key": true
-        },
-        {
-          "name": "enrollment_id",
-          "type": "ref Enrollment"
-        },
-        {
-          "name": "value",
-          "type": "text"
-        },
-        {
-          "name": "entered_by",
-          "type": "ref UserAccount"
-        },
-        {
-          "name": "alert_raised",
-          "type": "boolean"
-        }
-      ],
       "written_by": [
         "Academic Team"
       ],
@@ -246,12 +279,61 @@
       "pos": [
         2,
         1
+      ],
+      "requirements": [
+        "REQ-154"
+      ],
+      "derived_from": [
+        "REQ-154"
+      ],
+      "fields": [
+        {
+          "name": "grade_id",
+          "type": "id",
+          "key": true
+        },
+        {
+          "name": "enrollment_id",
+          "type": "ref",
+          "note": "enrollment"
+        },
+        {
+          "name": "value",
+          "type": "text"
+        },
+        {
+          "name": "entered_by",
+          "type": "ref",
+          "note": "user_account"
+        },
+        {
+          "name": "lms_sync",
+          "type": "enum",
+          "note": "pending, synced, failed"
+        },
+        {
+          "name": "alert_raised",
+          "type": "boolean"
+        }
       ]
     },
     {
-      "name": "Charge",
+      "name": "charge",
       "purpose": "Tuition and fees, priced by course start date.",
+      "written_by": [
+        "Financial Team"
+      ],
+      "read_by": [
+        "Analytics Team"
+      ],
+      "pos": [
+        1,
+        2
+      ],
       "requirements": [
+        "REQ-153"
+      ],
+      "derived_from": [
         "REQ-153"
       ],
       "fields": [
@@ -262,32 +344,42 @@
         },
         {
           "name": "enrollment_id",
-          "type": "ref Enrollment"
+          "type": "ref",
+          "note": "enrollment"
         },
         {
           "name": "amount",
-          "type": "money"
+          "type": "money",
+          "note": "USD"
         },
         {
           "name": "rate_effective_on",
           "type": "date"
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "note": "held, posted, paid, void"
         }
-      ],
+      ]
+    },
+    {
+      "name": "payment_plan",
+      "purpose": "A configurable plan for paying charges, and the payments made against it.",
       "written_by": [
         "Financial Team"
       ],
       "read_by": [
-        "Analytics Team"
+        "Communications Team"
       ],
       "pos": [
-        1,
-        2
-      ]
-    },
-    {
-      "name": "PaymentPlan",
-      "purpose": "A configurable plan for paying charges, and the payments made against it.",
+        0,
+        0
+      ],
       "requirements": [
+        "REQ-153"
+      ],
+      "derived_from": [
         "REQ-153"
       ],
       "fields": [
@@ -298,7 +390,8 @@
         },
         {
           "name": "student_id",
-          "type": "ref Student"
+          "type": "ref",
+          "note": "student"
         },
         {
           "name": "schedule",
@@ -306,24 +399,33 @@
         },
         {
           "name": "balance",
-          "type": "money"
+          "type": "money",
+          "note": "USD"
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "note": "offered, active, paid"
         }
-      ],
-      "written_by": [
-        "Financial Team"
-      ],
-      "read_by": [
-        "Communications Team"
-      ],
-      "pos": [
-        0,
-        0
       ]
     },
     {
-      "name": "Message",
+      "name": "message",
       "purpose": "One communication sent by email, SMS or in-system notification.",
+      "written_by": [
+        "Communications Team"
+      ],
+      "read_by": [
+        "Support Team"
+      ],
+      "pos": [
+        0,
+        2
+      ],
       "requirements": [
+        "REQ-156"
+      ],
+      "derived_from": [
         "REQ-156"
       ],
       "fields": [
@@ -334,7 +436,8 @@
         },
         {
           "name": "recipient_id",
-          "type": "ref Student or UserAccount"
+          "type": "ref",
+          "note": "student, or a user_account"
         },
         {
           "name": "channel",
@@ -342,46 +445,18 @@
           "note": "email, sms, notification"
         },
         {
-          "name": "sent_at",
-          "type": "timestamp"
-        }
-      ],
-      "written_by": [
-        "Communications Team"
-      ],
-      "read_by": [
-        "Support Team"
-      ],
-      "pos": [
-        0,
-        2
-      ]
-    },
-    {
-      "name": "UserAccount",
-      "purpose": "Staff or student identity, signed in through single sign-on with MFA.",
-      "requirements": [
-        "REQ-159"
-      ],
-      "fields": [
-        {
-          "name": "user_id",
-          "type": "id",
-          "key": true
-        },
-        {
-          "name": "role",
-          "type": "enum"
-        },
-        {
-          "name": "sso_subject",
+          "name": "subject",
           "type": "text"
         },
         {
-          "name": "mfa_enrolled",
-          "type": "boolean"
+          "name": "sent_at",
+          "type": "timestamp"
         }
-      ],
+      ]
+    },
+    {
+      "name": "user_account",
+      "purpose": "Staff or student identity, signed in through single sign-on with MFA.",
       "written_by": [
         "IT Security Team"
       ],
@@ -392,12 +467,64 @@
       "pos": [
         0,
         3
+      ],
+      "requirements": [
+        "REQ-159"
+      ],
+      "derived_from": [
+        "REQ-159"
+      ],
+      "fields": [
+        {
+          "name": "user_id",
+          "type": "id",
+          "key": true
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "email",
+          "type": "text"
+        },
+        {
+          "name": "role",
+          "type": "enum",
+          "note": "registrar, advisor, instructor, financial_officer, security_officer, administrator, state_auditor"
+        },
+        {
+          "name": "sso_subject",
+          "type": "text",
+          "note": "RESTRICTED: the SAML subject identifier, never displayed"
+        },
+        {
+          "name": "mfa_enrolled",
+          "type": "boolean"
+        }
       ]
     },
     {
-      "name": "AuditEvent",
+      "name": "audit_event",
       "purpose": "The trust spine: every sensitive action, who did it and when, kept for State audits.",
+      "written_by": [
+        "Compliance Team",
+        "Integration Team"
+      ],
+      "read_by": [
+        "Compliance Team",
+        "Analytics Team"
+      ],
+      "pos": [
+        1,
+        3
+      ],
       "requirements": [
+        "REQ-011",
+        "REQ-027",
+        "REQ-025"
+      ],
+      "derived_from": [
         "REQ-011",
         "REQ-027",
         "REQ-025"
@@ -410,7 +537,8 @@
         },
         {
           "name": "actor_id",
-          "type": "ref UserAccount"
+          "type": "ref",
+          "note": "user_account"
         },
         {
           "name": "action",
@@ -425,45 +553,11 @@
           "type": "text",
           "note": "must stay in the United States"
         }
-      ],
-      "written_by": [
-        "Compliance Team",
-        "Integration Team"
-      ],
-      "read_by": [
-        "Compliance Team",
-        "Analytics Team"
-      ],
-      "pos": [
-        1,
-        3
       ]
     },
     {
-      "name": "DataIncident",
+      "name": "data_incident",
       "purpose": "A reported unauthorised access, disclosure, loss or destruction of data, handled under the GDPA.",
-      "requirements": [
-        "REQ-005"
-      ],
-      "fields": [
-        {
-          "name": "incident_id",
-          "type": "id",
-          "key": true
-        },
-        {
-          "name": "detected_at",
-          "type": "timestamp"
-        },
-        {
-          "name": "kind",
-          "type": "enum"
-        },
-        {
-          "name": "reported_at",
-          "type": "timestamp"
-        }
-      ],
       "written_by": [
         "Security Team"
       ],
@@ -473,29 +567,47 @@
       "pos": [
         2,
         3
-      ]
-    },
-    {
-      "name": "VehicleCoverage",
-      "purpose": "A vehicle used under the contract and whether the CAL insurance policy covers it.",
+      ],
       "requirements": [
-        "REQ-046"
+        "REQ-005"
+      ],
+      "derived_from": [
+        "REQ-005"
       ],
       "fields": [
         {
-          "name": "vehicle_id",
+          "name": "incident_id",
           "type": "id",
           "key": true
         },
         {
-          "name": "covered",
-          "type": "boolean"
+          "name": "kind",
+          "type": "enum",
+          "note": "unauthorized_access, disclosure, loss_of_access, destruction"
         },
         {
-          "name": "verified_on",
-          "type": "date"
+          "name": "status",
+          "type": "enum",
+          "note": "open, reported, closed"
+        },
+        {
+          "name": "detected_at",
+          "type": "timestamp"
+        },
+        {
+          "name": "report_due_at",
+          "type": "timestamp",
+          "note": "24 hours after detection (STORY-002)"
+        },
+        {
+          "name": "reported_at",
+          "type": "timestamp"
         }
-      ],
+      ]
+    },
+    {
+      "name": "vehicle_coverage",
+      "purpose": "A vehicle used under the contract and whether the CAL insurance policy covers it.",
       "written_by": [
         "Fleet Management Team"
       ],
@@ -505,23 +617,47 @@
       "pos": [
         3,
         3
-      ]
-    },
-    {
-      "name": "LMS",
-      "external": true,
-      "purpose": "The college's learning management system. Courses, enrolments and grades cross this edge through its API.",
+      ],
       "requirements": [
-        "REQ-001",
-        "REQ-144",
-        "REQ-154"
+        "REQ-046"
+      ],
+      "derived_from": [
+        "REQ-046"
       ],
       "fields": [
         {
-          "name": "course and grade sync",
-          "type": "API"
+          "name": "vehicle_id",
+          "type": "id",
+          "key": true
+        },
+        {
+          "name": "vehicle",
+          "type": "text"
+        },
+        {
+          "name": "covered",
+          "type": "boolean",
+          "note": "under the CAL policy"
+        },
+        {
+          "name": "verified_on",
+          "type": "date"
+        },
+        {
+          "name": "policy_expires_on",
+          "type": "date"
+        },
+        {
+          "name": "in_service",
+          "type": "boolean",
+          "note": "false while coverage is unconfirmed"
         }
-      ],
+      ]
+    },
+    {
+      "name": "lms",
+      "external": true,
+      "purpose": "The college's learning management system. Courses, enrolments and grades cross this edge through its API.",
       "written_by": [
         "Integration Team"
       ],
@@ -531,69 +667,85 @@
       "pos": [
         2,
         2
+      ],
+      "requirements": [
+        "REQ-001",
+        "REQ-144",
+        "REQ-154"
+      ],
+      "derived_from": [
+        "REQ-001",
+        "REQ-144",
+        "REQ-154"
+      ],
+      "fields": [
+        {
+          "name": "course and grade sync",
+          "type": "API"
+        }
       ]
     }
   ],
   "relationships": [
     {
-      "from": "Program",
-      "to": "Course",
+      "from": "program",
+      "to": "course",
       "cardinality": "1:N"
     },
     {
-      "from": "Program",
-      "to": "Application",
+      "from": "program",
+      "to": "student_application",
       "cardinality": "1:N"
     },
     {
-      "from": "Student",
-      "to": "Enrollment",
+      "from": "student",
+      "to": "enrollment",
       "cardinality": "1:N"
     },
     {
-      "from": "Course",
-      "to": "Enrollment",
+      "from": "course",
+      "to": "enrollment",
       "cardinality": "1:N"
     },
     {
-      "from": "Enrollment",
-      "to": "Grade",
+      "from": "enrollment",
+      "to": "grade",
       "cardinality": "1:N"
     },
     {
-      "from": "Enrollment",
-      "to": "Charge",
+      "from": "enrollment",
+      "to": "charge",
       "cardinality": "1:N"
     },
     {
-      "from": "Student",
-      "to": "PaymentPlan",
+      "from": "student",
+      "to": "payment_plan",
       "cardinality": "1:N"
     },
     {
-      "from": "Student",
-      "to": "Message",
+      "from": "student",
+      "to": "message",
       "cardinality": "1:N"
     },
     {
-      "from": "UserAccount",
-      "to": "AuditEvent",
+      "from": "user_account",
+      "to": "audit_event",
       "cardinality": "1:N"
     },
     {
-      "from": "AuditEvent",
-      "to": "DataIncident",
+      "from": "audit_event",
+      "to": "data_incident",
       "cardinality": "N:1"
     },
     {
-      "from": "Grade",
-      "to": "LMS",
+      "from": "grade",
+      "to": "lms",
       "cardinality": "sync",
       "external": true
     },
     {
-      "from": "Enrollment",
-      "to": "LMS",
+      "from": "enrollment",
+      "to": "lms",
       "cardinality": "sync",
       "external": true
     }

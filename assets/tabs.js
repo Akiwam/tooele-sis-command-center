@@ -430,7 +430,8 @@
   // ---------- 9. Data model ----------
   T.data = function (d, p) {
     var dm = d.dataModel, artifacts = (d.plan.derived && d.plan.derived.artifacts) || [];
-    var ents = (dm && dm.entities) || [], rels = (dm && dm.relationships) || [];
+    // `tables` is the demo-kit format (STORY-900); `entities` is the format STORY-000 first wrote.
+    var ents = (dm && (dm.tables || dm.entities)) || [], rels = (dm && dm.relationships) || [];
     if (p[0]) {
       var e = ents.filter(function (x) { return x.name === p[0]; })[0];
       if (!e) return crumb('data', 'Data model') + '<div class="empty">No entity ' + esc(p[0]) + ' in the proposed model.</div>';

@@ -192,6 +192,12 @@
     html += '<a class="card" href="#/overview/count/stories"><div class="label">Verified and working</div><div class="big">' + esc(t.stories_verified || 0) + '</div><div class="note">' + ((t.stories_verified || 0) ? 'stories the platform has confirmed' : 'nothing is verified yet, so nothing is live') + sampleTag() + '</div><div class="go">See the breakdown →</div></a>';
     html += '<a class="card" href="#/overview/systems"><div class="label">Connected systems</div><div class="big" style="color:var(--none)">?</div><div class="note">' + esc(systems.length ? systems.join(', ') : 'none named') + ': not checked from here</div><div class="go">Why it is grey →</div></a>';
     html += '</div>';
+
+    // STORY-900: one card out to the sample-data preview. A link only: this page never reads
+    // demo/demo-spec.json, so none of the demo's made-up values can appear here as our own.
+    html += '<h2>Where this is going</h2><div class="grid">';
+    html += '<a class="card" href="demo/index.html"><div class="label">Preview the finished app</div><div class="note">A clickable preview filled with sample data, so you can see the destination before it is built. Nothing in it is real, and nothing in it is counted here.</div><div class="go">Open the demo →</div></a>';
+    html += '</div>';
     return html;
   }
 
