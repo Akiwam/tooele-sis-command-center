@@ -759,19 +759,24 @@
     },
     {
       "id": "STORY-P1",
+      "release": null,
+      "acceptance_total": 3,
       "criteria": [
         {
-          "text": "Given the proposal blueprint, when P1 is done, then the scoring rubric, the forms and the page limits are written down from it, each with its source.",
+          "text": "Given the gov project, When R1 opens, Then P1 is unblocked and points to the Command Center and the connected demo already built in R0.",
           "passed": true
         },
         {
-          "text": "Given the Command Center (STORY-000) and the connected demo (STORY-900), when P1 is done, then both have been opened and are recorded as the working system the proposal starts from.",
+          "text": "Given the solicitation blueprint, When I read it, Then I can name the scoring rubric, the required forms, and the page limits before any drafting.",
           "passed": true
         },
         {
-          "text": "Given P1 is orientation only, when P1 is done, then no proposal draft has been produced.",
+          "text": "Trust: the orientation cites the real solicitation; it never invents a requirement, a form, or a limit.",
           "passed": true
         }
+      ],
+      "files_touched": [
+        "proposal/P1-orientation.md"
       ]
     }
   ]
