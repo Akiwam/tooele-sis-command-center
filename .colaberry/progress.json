@@ -69,13 +69,28 @@
         },
         {
           "text": "Trust: All integration actions are logged with timestamps and user IDs.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "package.json",
+        ".gitignore",
+        "sis/canvas/client.mjs",
+        "sis/canvas/sync.mjs",
+        "sis/canvas/enroll.mjs",
+        "sis/canvas/standin.mjs",
+        "sis/audit/log.mjs",
+        "sis/courses/store.mjs",
+        "sis/enrollments/store.mjs"
+      ],
+      "tests_added": [
+        "test/canvas-skeleton.test.mjs",
+        "test/canvas-retries.test.mjs",
+        "test/canvas-sync.test.mjs",
+        "test/canvas-enroll.test.mjs"
+      ],
+      "notes": "Built and tested (npm test, 21 pass) against a local Canvas stand-in (sis/canvas/standin.mjs) that answers the Canvas REST v1 calls used. Course sync polls every 2 minutes (within the 5-minute criterion); enrollments push to Canvas by SIS id, registrar or enrollment service only, idempotent. Criteria 1 and 2 stay unticked until the same tests run against a real Canvas test instance; access requested from Ali on Basecamp 2026-12-10. Criterion 3 (every integration action logged with timestamp and user id, no secrets) is proven by the tests. Canvas URL and token are passed in at run time, never stored in the repo.",
+      "updated_at": "2026-12-12T06:41:14.919Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

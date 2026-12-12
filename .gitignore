@@ -3,3 +3,6 @@
 tmp/
 node_modules/
 __pycache__/
+
+# SIS runtime data: the course store and the integration log stay on the machine, never in this public repo.
+data/

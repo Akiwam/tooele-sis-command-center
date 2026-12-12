@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1",
+  "projectId": "0e62ad92-f44f-4a83-a277-231bec77420d",
+  "storyId": "STORY-001",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-12T06:41:14Z",
+  "sourceCommitSha": "b4fad039ebb7a44886a4b6dfc4e254f591017dd2",
+  "factProposals": [
+    {
+      "dimension": "unknowns",
+      "value": "No real Canvas instance has been reached yet: base URL, API token and a test course are requested from Ali (Basecamp, 2026-12-10). All Canvas behaviour is proven against a local stand-in only.",
+      "evidence": "sis/canvas/standin.mjs"
+    },
+    {
+      "dimension": "unknowns",
+      "value": "Whether Tooele Canvas courses carry the SIS course id (sis_course_id) is not known; the sync matches by Canvas course id for now.",
+      "evidence": "sis/canvas/sync.mjs"
+    },
+    {
+      "dimension": "approval_points",
+      "value": "Sending an enrollment to Canvas is limited to the registrar role or the enrollment service account (svc-enrollment).",
+      "evidence": "sis/canvas/enroll.mjs"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "Canvas course changes reach the SIS by polling every 2 minutes, not by webhook.",
+      "rationale": "Meets the 5-minute criterion without needing Canvas admin set-up for live events; a run never overlaps the previous one.",
+      "evidence": "sis/canvas/sync.mjs"
+    },
+    {
+      "statement": "A course missing from Canvas is flagged missing_in_canvas, never deleted from the SIS.",
+      "rationale": "Deleting on an API hiccup would lose records; a person decides.",
+      "evidence": "sis/canvas/sync.mjs"
+    },
+    {
+      "statement": "Reads are retried up to 3 attempts with backoff; creates are sent once and made safe by checking Canvas for an existing enrollment first.",
+      "rationale": "A retried POST after a timeout could create a duplicate enrollment.",
+      "evidence": "sis/canvas/client.mjs"
+    },
+    {
+      "statement": "The integration log is append-only JSON lines and refuses any field named like a token, secret, password or authorization.",
+      "rationale": "The repo is public and the trust criterion needs who/when on every action without leaking credentials.",
+      "evidence": "sis/audit/log.mjs"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "Criteria 1 and 2 are not yet proven against real Canvas; progress.json leaves them unticked until they are.",
+      "evidence": ".colaberry/progress.json"
+    },
+    {
+      "statement": "Runtime data (courses, enrollments, log) is written under data/, which is git-ignored; there is no database yet.",
+      "evidence": ".gitignore"
+    },
+    {
+      "statement": "Only StudentEnrollment in active state is pushed; drops and section-level enrollment are not handled yet.",
+      "evidence": "sis/canvas/enroll.mjs"
+    }
+  ],
+  "demonstrationEvidence": [
+    {
+      "kind": "file",
+      "ref": "sis/canvas/client.mjs"
+    },
+    {
+      "kind": "file",
+      "ref": "sis/canvas/sync.mjs"
+    },
+    {
+      "kind": "file",
+      "ref": "sis/canvas/enroll.mjs"
+    },
+    {
+      "kind": "file",
+      "ref": "sis/audit/log.mjs"
+    },
+    {
+      "kind": "file",
+      "ref": "test/canvas-sync.test.mjs"
+    },
+    {
+      "kind": "file",
+      "ref": "test/canvas-enroll.test.mjs"
+    }
+  ],
+  "measurementEvents": []
+}

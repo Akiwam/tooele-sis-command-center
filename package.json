@@ -1,0 +1,11 @@
+{
+  "name": "tooele-sis",
+  "private": true,
+  "description": "Tooele Technical College SIS: the running system (sis/), beside the Command Center (index.html) and the sample-data demo (demo/).",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "canvas:standin": "node sis/canvas/standin.mjs"
+  }
+}
