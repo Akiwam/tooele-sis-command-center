@@ -1099,7 +1099,19 @@
         {
           "dimension": "approval_points",
           "heading": "What a person checks before it acts",
+          "statement": "Sending an enrollment to Canvas is limited to the registrar role or the enrollment service account (svc-enrollment).",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "approval_points",
+          "heading": "What a person checks before it acts",
           "statement": "Two approval guardrails, REQ-011 (State audits) and REQ-025 (data outside the United States), have no named approver.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "A course missing from Canvas is flagged missing_in_canvas, never deleted from the SIS. (because Deleting on an API hiccup would lose records; a person decides.)",
           "standing": "from_build"
         },
         {
@@ -1117,6 +1129,36 @@
         {
           "dimension": "constraints",
           "heading": "What it has to live with",
+          "statement": "Canvas course changes reach the SIS by polling every 2 minutes, not by webhook. (because Meets the 5-minute criterion without needing Canvas admin set-up for live events; a run never overlaps the previous one.)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Criteria 1 and 2 are not yet proven against real Canvas; progress.json leaves them unticked until they are.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Only StudentEnrollment in active state is pushed; drops and section-level enrollment are not handled yet.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Reads are retried up to 3 attempts with backoff; creates are sent once and made safe by checking Canvas for an existing enrollment first. (because A retried POST after a timeout could create a duplicate enrollment.)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Runtime data (courses, enrollments, log) is written under data/, which is git-ignored; there is no database yet.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
           "statement": "System status (API, Canvas) cannot be checked from a static page, so every indicator stays grey until the running system reports.",
           "standing": "from_build"
         },
@@ -1124,6 +1166,12 @@
           "dimension": "constraints",
           "heading": "What it has to live with",
           "statement": "The Command Center is a static page with hash routes (#/tab/detail), reading .colaberry/*.json at runtime. (because GitHub Pages serves the repo root, and a static page cannot hold an API key.)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The integration log is append-only JSON lines and refuses any field named like a token, secret, password or authorization. (because The repo is public and the trust criterion needs who/when on every action without leaking credentials.)",
           "standing": "from_build"
         },
         {

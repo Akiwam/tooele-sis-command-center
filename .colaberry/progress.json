@@ -4,11 +4,11 @@
   "totals": {
     "stories_total": 19,
     "stories_verified": 2,
-    "stories_submitted": 0,
-    "stories_in_progress": 17,
+    "stories_submitted": 1,
+    "stories_in_progress": 16,
     "stories_not_started": 0,
     "criteria_total": 62,
-    "criteria_passed": 11,
+    "criteria_passed": 12,
     "points_awarded": 84
   },
   "stories": [
@@ -92,18 +92,17 @@
       "notes": "Built and tested (npm test, 21 pass) against a local Canvas stand-in (sis/canvas/standin.mjs) that answers the Canvas REST v1 calls used. Course sync polls every 2 minutes (within the 5-minute criterion); enrollments push to Canvas by SIS id, registrar or enrollment service only, idempotent. Criteria 1 and 2 stay unticked until the same tests run against a real Canvas test instance; access requested from Ali on Basecamp 2026-12-10. Criterion 3 (every integration action logged with timestamp and user id, no secrets) is proven by the tests. Canvas URL and token are passed in at run time, never stored in the repo.",
       "updated_at": "2026-12-12T06:41:14.919Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "submitted",
+        "criteria_passed": 1,
         "criteria_total": 3,
         "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
+        "commit_sha": "e9a0feeb7479937325e1f0d182b24eaff72a6c77",
+        "commit_url": "https://github.com/Akiwam/tooele-sis-command-center/commit/e9a0feeb7479937325e1f0d182b24eaff72a6c77",
+        "commit_at": "2026-12-12T06:41:17Z",
         "points_awarded": null,
         "outstanding": [
           "Given the SIS is operational, When a course is updated in Canvas, Then the SIS reflects the update within 5 minutes.",
-          "Given a student enrolls in a course via SIS, When the enrollment is processed, Then the student's status is updated in Canvas.",
-          "Trust: All integration actions are logged with timestamps and user IDs."
+          "Given a student enrolls in a course via SIS, When the enrollment is processed, Then the student's status is updated in Canvas."
         ]
       }
     },
@@ -771,28 +770,6 @@
         "points_awarded": 42,
         "outstanding": []
       }
-    },
-    {
-      "id": "STORY-P1",
-      "release": null,
-      "acceptance_total": 3,
-      "criteria": [
-        {
-          "text": "Given the gov project, When R1 opens, Then P1 is unblocked and points to the Command Center and the connected demo already built in R0.",
-          "passed": true
-        },
-        {
-          "text": "Given the solicitation blueprint, When I read it, Then I can name the scoring rubric, the required forms, and the page limits before any drafting.",
-          "passed": true
-        },
-        {
-          "text": "Trust: the orientation cites the real solicitation; it never invents a requirement, a form, or a limit.",
-          "passed": true
-        }
-      ],
-      "files_touched": [
-        "proposal/P1-orientation.md"
-      ]
     }
   ]
 }

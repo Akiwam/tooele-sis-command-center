@@ -8,7 +8,7 @@ As a builder, I want one page that shows what I am building and how far along it
 
 ## What the platform understands about this project
 
-Built from revision 1 of what you confirmed. If you correct
+Built from revision 2 of what you confirmed. If you correct
 something later, this section is regenerated and the plan records the newer revision.
 
 ### Found in your build, not yet confirmed by you
@@ -20,6 +20,14 @@ something later, this section is regenerated and the plan records the newer revi
 - **What it has to live with.** System status (API, Canvas) cannot be checked from a static page, so every indicator stays grey until the running system reports.
 - **What it has to live with.** Agents tab shows story owners, not AI agents, because plan.agents is empty.
 - **What it has to live with.** The knowledge-base question box is a local text search over the loaded files, not a model.
+- **What a person checks before it acts.** Sending an enrollment to Canvas is limited to the registrar role or the enrollment service account (svc-enrollment).
+- **What it has to live with.** Canvas course changes reach the SIS by polling every 2 minutes, not by webhook. (because Meets the 5-minute criterion without needing Canvas admin set-up for live events; a run never overlaps the previous one.)
+- **What it has to live with.** A course missing from Canvas is flagged missing_in_canvas, never deleted from the SIS. (because Deleting on an API hiccup would lose records; a person decides.)
+- **What it has to live with.** Reads are retried up to 3 attempts with backoff; creates are sent once and made safe by checking Canvas for an existing enrollment first. (because A retried POST after a timeout could create a duplicate enrollment.)
+- **What it has to live with.** The integration log is append-only JSON lines and refuses any field named like a token, secret, password or authorization. (because The repo is public and the trust criterion needs who/when on every action without leaking credentials.)
+- **What it has to live with.** Criteria 1 and 2 are not yet proven against real Canvas; progress.json leaves them unticked until they are.
+- **What it has to live with.** Runtime data (courses, enrollments, log) is written under data/, which is git-ignored; there is no database yet.
+- **What it has to live with.** Only StudentEnrollment in active state is pushed; drops and section-level enrollment are not handled yet.
 
 ### Still unanswered
 
